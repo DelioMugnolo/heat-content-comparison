@@ -1,0 +1,5042 @@
+\documentclass[11pt,a4paper,reqno,xcolor=dvipsnames]{amsart}
+% =====================================================================
+%  Heat content and heat trace on compact metric graphs:
+%  level-set multiplicity, quantitative inequalities, and the link
+%  between parabolic and elliptic comparison methods.
+%  Notation follows the companion paper
+%  "Quantitative Faber--Krahn estimates on metric graphs without
+%   selection principle".
+%  Compile: pdflatex (twice).
+% =====================================================================
+\usepackage{xcolor}
+\usepackage[hmargin=2cm,bmargin=3.2cm,tmargin=3.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{enumerate}
+\usepackage{amsmath,amsthm,latexsym,amssymb}
+\usepackage{mathbbol}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks, linkcolor=blue, filecolor=blue,
+citecolor=olive, urlcolor=purple]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tikz}
+\usepackage{aliascnt}
+\usepackage{newtxtext,newtxmath}
+\usepackage{orcidlink}
+
+%\hypersetup{
+%  pdftitle={Heat content and heat trace on compact metric graphs},
+%  pdfsubject={Revised manuscript with changes marked in red}
+%}
+
+% ============================================================
+% REVISION CONVENTIONS
+% ============================================================
+% Substantive replacement passages and mathematical changes
+% are printed in red.
+% Typographical reconstruction from the supplied extracted text
+% is not intended to reproduce the original PDF line by line.
+%
+% Document provenance is recorded in comments, not printed.
+% ============================================================
+
+%\newenvironment{revision}{\begingroup\color{red}}{\endgroup}
+%\newcommand{ }[1]{{\color{red}#1}}
+
+\newcommand{\Graph}{\mathcal G}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dmu}[1]{{\mbox{d}\!}\mu_{#1}}
+\newcommand{\inr}{\operatorname{inr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\pGH}{\mathrm{pGH}}
+\newcommand{\Ttm}{T_{\mathrm{tm}}}
+\newcommand{\Qtm}{Q_{\mathrm{tm}}}
+\newcommand{\Adef}{\mathcal A}
+\newcommand{\rhores}{\rho_{\mathrm{res}}}
+\newcommand{\ares}{\mathcal A_{\mathrm{res}}}
+
+\DeclareMathOperator{\Trace}{Tr}
+\DeclareMathOperator{\Diam}{diam}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Inr}{inr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\e}{\mathrm{e}}
+\def\A{\mathcal{A}}
+\def\mV{\mathsf{V}}
+\def\mo{\mathsf{o}}
+\def\mv{\mathsf{v}}
+\def\mw{\mathsf{w}}
+\newcommand{\mVD}{{\mV^{\mathrm D}}}
+\newcommand{\Tree}{\mathcal{T}}
+\newcommand{\meas}[1]{\lvert #1\rvert}
+\newcommand{\Lap}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\1}{\mathbf 1}
+% interval comparators
+\newcommand{\QDN}[1]{Q^{\mathrm{DN}}_{#1}}
+\newcommand{\QDD}[1]{Q^{\mathrm{DD}}_{#1}}
+\newcommand{\ThDN}[1]{\Trace^{\mathrm{DN}}_{#1}}
+\newcommand{\ThDD}[1]{\Trace^{\mathrm{DD}}_{#1}}
+
+\DeclareMathOperator{\essinf}{ess\,inf}
+\DeclareMathOperator{\esssup}{ess\,sup}
+
+%\theoremstyle{plain}
+%\newtheorem{theo}{theo}[section]
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem{prop}[theorem]{prop}
+%\newtheorem{cor}[theorem]{cor}
+%\newtheorem{conj}[theorem]{conj}
+%
+%\theoremstyle{defi}
+%\newtheorem{defi}[theorem]{defi}
+%\newtheorem{exa}[theorem]{exa}
+%
+%\theoremstyle{rem}
+%\newtheorem{rem}[theorem]{rem}
+
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+
+\usepackage{aliascnt}
+\theoremstyle{plain}
+\newtheorem{theo}{Theorem}[section]
+\newaliascnt{cor}{theo}
+\newaliascnt{prop}{theo}
+\newaliascnt{lemma}{theo}
+\newaliascnt{conj}{theo}
+\newtheorem{lemma}[lemma]{Lemma}
+\newtheorem{prop}[prop]{Proposition}
+\newtheorem{cor}[cor]{Corollary}
+\newtheorem{conj}[conj]{Conjecture}
+\aliascntresetthe{cor}
+\aliascntresetthe{prop}
+\aliascntresetthe{lemma}
+\aliascntresetthe{conj}
+\providecommand{\theoautorefname}{Theorem}
+\providecommand{\corautorefname}{Corollary}
+\providecommand{\propautorefname}{Proposition}
+\providecommand{\lemmaautorefname}{Lemma}
+%
+\theoremstyle{definition}
+\newaliascnt{defi}{theo}
+\newaliascnt{assum}{theo}
+\newaliascnt{assums}{theo}
+\newaliascnt{prob}{theo}
+\newtheorem{defi}[defi]{Definition}
+\newtheorem{assum}[assum]{Assumption}
+\newtheorem{assums}[assums]{Assumptions}
+\newtheorem{prob}[prob]{Problem}
+\aliascntresetthe{defi}
+\aliascntresetthe{assum}
+\aliascntresetthe{assums}
+\aliascntresetthe{prob}
+\providecommand{\defiautorefname}{Definition}
+\providecommand{\assumautorefname}{Assumption}
+\providecommand{\assumsautorefname}{Assumptions}
+\providecommand{\probautorefname}{Problem}
+\providecommand{\conjautorefname}{Conjecture}
+%
+\theoremstyle{remark}
+\newaliascnt{rems}{theo}
+\newaliascnt{rem}{theo}
+\newaliascnt{exa}{theo}
+\newaliascnt{exs}{theo}
+\newtheorem{rems}[rems]{Remarks}
+\newtheorem{rem}[rem]{Remark}
+\newtheorem{exa}[exa]{Example}
+\newtheorem{exs}[exs]{Examples}
+\aliascntresetthe{rems}
+\aliascntresetthe{rem}
+\aliascntresetthe{exa}
+\aliascntresetthe{exs}
+\providecommand{\remautorefname}{Remark}
+\providecommand{\remsautorefname}{Remarks}
+\providecommand{\exaautorefname}{Example}
+\providecommand{\exsautorefname}{Examples}
+%
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\numberwithin{equation}{section}
+\numberwithin{lemma}{section}
+\title[Quantitative Isoperimetric Inequalities for Heat Content and Heat Trace]{Heat Content and Heat Trace on Compact Metric Graphs:\\
+Level-Set Multiplicity and Quantitative Isoperimetric Inequalities}
+\author{ChatGPT 6.0 Astra, Claude Sonnet 5.5, and Qwen 4.0 Max prompted by Delio Mugnolo
+\orcidlink{0000-0001-9405-0874}}
+\address{Lehrstuhl Analysis, Fakult\"at Mathematik und Informatik, Fern\-Universit\"at in Hagen, D-58084 Hagen, Germany}
+\email{delio.mugnolo@fernuni-hagen.de}
+\date{Version 1.0, \today}
+
+\begin{document}
+\maketitle
+
+ 
+\begin{abstract}
+We study the heat content
+%$$
+%Q_{\Graph}(t)
+% =
+% \int_{\Graph}\e^{-t\Delta_{\Graph;\mVD}}\one\dd x
+%$$
+of a finite connected compact metric graph of total length $L$
+with a nonempty Dirichlet vertex set, where $\Delta_{\Graph;\mVD}$
+denotes the positive Dirichlet--Kirchhoff Laplacian.
+The sharp all-times comparison with the Dirichlet--Neumann
+interval, including arbitrary-data concentration and
+single-time rigidity, has been recently obtained by Schubr \cite{Schubr}, following the
+endpoint-time results of Bifulco--T\"aufer \cite{BT}.
+We extend the underlying level-set comparison by replacing
+the universal lower bound of one crossing by a
+volume-dependent multiplicity profile and by introducing the
+corresponding radial diffusion on a pumpkin chain.
+For constant initial data we give a direct parabolic proof,
+while a profile-dependent version of \cite[Proposition~3.3]{Schubr} yields concentration for arbitrary nonnegative
+$L^2$ data.
+If every bridge separates Dirichlet vertices, equivalently
+if the Dirichlet quotient is bridgeless, then
+$Q_{\Graph}(t)\le\QDD L(t)$ for every $t>0$.
+We establish strictness when the root of the Dirichlet
+quotient has degree at least three, characterize the available
+constant multiplicities, and derive volume-dependent
+comparisons.
+A degenerating family shows that arbitrarily high
+combinatorial edge-connectivity cannot improve the sharp length-only bound on the interval with two Dirichlet boundary conditions, without additional metric information.
+Combining these comparisons with the elliptic
+length--inradius and resistance-radius estimates gives
+quantitative bounds for the time-integrated heat-content
+deficit and the exponential decay rate.
+The inradius deficit enters with a sharp cubic exponent and
+coefficient and also yields a cubic pointed
+Gromov--Hausdorff estimate, without a claim that the displayed
+pointed-distance coefficient is optimal.
+For the heat trace we exhibit a pitchfork with equal arms
+and a shorter stem whose trace exceeds that of the mixed
+interval at small times, show that doubled paths with
+identical heat content can have different traces, and prove
+a sharp trace comparison with the interval with two Dirichlet boundary conditions,
+ with rigidity when the Dirichlet
+quotient has only even vertex degrees.
+\end{abstract}
+ 
+
+\section{Introduction}
+
+\subsection{The problem}
+
+Let $\Graph$ be a connected finite compact metric graph of
+total length $L=|\Graph|>0$, and let $\mVD\ne\varnothing$
+be a set of Dirichlet vertices.
+% [heat_content_v3.pdf]
+Continuity and Kirchhoff conditions are imposed at every
+other vertex.
+% [heat_content_v3.pdf]
+
+ 
+Throughout, $\Delta_{\Graph;\mVD}$ denotes the
+\emph{positive} Laplacian: it acts as $-\frac{\dd^2}{\dd x^2}$ on each
+edge.
+% [heat_content_v3.pdf]
+We set
+$$
+ Q_{\Graph;\mVD}(t)=\int_{\Graph}\e^{-t\Delta_{\Graph;\mVD}}\one\dd x
+$$
+and
+$$
+ \Trace_{\Graph;\mVD}(t)=\Tr \e^{-t\Delta_{\Graph;\mVD}}
+ =\sum_{n\ge1}\e^{-\lambda_nt}.
+$$
+(If the Dirichlet set $\mVD$ is clear from the context, we simply write $ Q_{\Graph}$ and $\Trace_{\Graph}$.) 
+% [heat_content_v3.pdf]
+Thus the heat equation is
+$$u_t=-\Delta_{\Graph;\mVD}u=u_{xx}
+$$
+on each open edge.
+% [heat_content_v3.pdf]
+ 
+
+The heat content is the heat retained at time $t$ when
+the initial temperature is one and the Dirichlet set is
+kept at zero.
+% [heat_content_v3.pdf]
+Divided by $L$, it is the survival probability of the
+corresponding diffusion started uniformly.
+% [heat_content_v3.pdf]
+The spectral expansion
+$$Q_{\Graph}(t)
+ =
+ \sum_{n\ge1}\e^{-\lambda_nt}
+ \left(\int_{\Graph}\varphi_n\dd x\right)^2
+$$
+shows that eigenfunctions, as well as eigenvalues, enter
+the comparison.
+% [heat_content_v3.pdf]
+
+\subsection{Background}
+
+For a regular level of a graph function, with absolute
+crossing slopes $p_1,\dots,p_N$, coarea and
+Cauchy--Schwarz give
+\begin{equation}\label{eq:coarea-CS}
+ \left(\sum_{i=1}^Np_i\right)
+ \left(\sum_{i=1}^Np_i^{-1}\right)\ge N^2.
+\end{equation}
+% [heat_content_v3.pdf]
+This is the graph symmetrisation mechanism used by
+Friedlander \cite{Friedlander}.
+% [heat_content_v3.pdf]
+It gives the sharp mixed-interval first-eigenvalue
+bound and, when two crossings are available, the
+classical factor-four improvement.
+% [heat_content_v3.pdf]
+
+Bifulco and Mugnolo developed path-sum formulas,
+small-time expansions, surgery principles, and explicit
+heat-content calculations \cite{BM}.
+% [heat_content_v3.pdf]
+For an $m$-regular pumpkin chain of length $L$ with one
+Dirichlet terminal vertex,
+\begin{equation}\label{eq:regular-pumpkin}
+ Q(t)=m\QDN{L/m}(t)=\QDN L(m^2t).
+\end{equation}
+% [heat_content_v3.pdf]
+
+ 
+Bifulco and T\"aufer proved the mixed-interval comparison
+for sufficiently large times and, under rational dependence
+of the edge lengths, for sufficiently small times
+\cite[Theorem 2.6]{BT}.
+% [bifulco-täufer - Faber–Krahn inequality for the heat content on quantum graphs via random walk expansion.pdf]
+They left the all-times comparison open.
+% [bifulco-täufer - Faber–Krahn inequality for the heat content on quantum graphs via random walk expansion.pdf]
+
+Schubr recently proved arbitrary-data concentration, the sharp
+all-times heat-content comparison, single-positive-time
+rigidity, and an exact positive-kernel defect formula
+\cite{Schubr}.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+His work also supplies the inverse-distribution
+regularity, survival-profile concavity, envelope
+differentiation, and multiple-crossing arguments used
+below.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+ 
+
+Let $I=[0,L]$ have Neumann condition at $0$ and
+Dirichlet condition at $L$, and write
+$$M_f(s)=\int_0^sf^*(r)\dd r
+$$
+for the primitive of the decreasing rearrangement.
+% [heat_content_v3.pdf]
+
+The following \autoref{thm:Schubr} summarizes \cite[Theorem~1.1, Theorem 1.2 and Theorem 4.2]{Schubr}.
+
+\begin{theo}\label{thm:Schubr}
+Let $\Graph$ be connected and compact, with
+$\mVD\ne\varnothing$.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+\begin{enumerate}[(i)]
+\item
+If $f\ge0$ belongs to $L^2(\Graph)$, $g\ge0$ is
+nonincreasing in $L^2(0,L)$, and
+$M_f(s)\le\int_0^sg$, then
+$$M_{\e^{-t\Delta_{\Graph;\mVD}}f}(s)
+ \le
+ \int_0^s {\e^{-t\Delta_I}}g(r)\dd r
+ \qquad(t\ge0,\ 0\le s\le L).
+$$
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+\item
+For every $t\ge0$,
+$$Q_{\Graph}(t)\le\QDN L(t),
+$$
+and equality at one positive time holds only for the
+mixed interval, up to non-Dirichlet degree-two
+subdivisions.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+\item
+For initial datum $\one$, the concentration deficit
+has a positive-kernel representation whose source,
+at regular levels, is
+$$d=A-\frac1B
+ =
+ \frac1B\left(
+ N^2-1+
+ \sum_{i<j}\frac{(p_i-p_j)^2}{p_ip_j}
+ \right).
+$$
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+\end{enumerate}
+\end{theo}
+
+Torsion is related to heat content by
+$$T(\Graph;\mVD)
+ =
+ \left\langle\one, {\Delta_{\Graph;\mVD}^{-1}}\one\right\rangle
+ =
+ \int_0^\infty Q_{\Graph}(t)\dd t.
+$$
+% [heat_content_v3.pdf]
+The sharp length-only torsion bounds are due to
+Mugnolo and Pl\"umer \cite{MP}.
+% [heat_content_v3.pdf]
+
+\subsection{Main results}
+
+Identify all Dirichlet vertices to a root $o$ and write
+$\widehat{\Graph}=\Graph/\mVD$.
+% [heat_content_v3.pdf]
+The metric graph $\Graph$ is said to be \emph{doubly edge-connected with respect to $\mVD$} if $\widehat{\Graph}$ is bridgeless.
+% [heat_content_v3.pdf]
+
+\begin{theoremA}[Bridge-separating graphs]
+If $\Graph$ is doubly edge-connected with respect to $\mVD$, then
+$$Q_{\Graph}(t)
+ \le\QDN L(4t)=\QDD L(t)
+ \qquad(t>0).
+$$
+% [heat_content_v3.pdf]
+Doubled paths with one Dirichlet terminal vertex,
+the marked cycle, and the interval with two Dirichlet boundary conditions attain the bound.
+% [heat_content_v3.pdf]
+The inequality is strict for all $t>0$ if
+$\deg o\ge3$, and equality at one positive time forces
+$\deg o=2$.
+% [heat_content_v3.pdf]
+\end{theoremA}
+
+\begin{theoremB}[Admissible multiplicities]
+The pair $(\Graph,\mVD)$ is $2$-admissible if and only
+if $\Graph$ is doubly edge-connected with respect to $\mVD$.
+% [heat_content_v3.pdf]
+If $b=\max_e\ell_e$, every admissible profile satisfies
+$n(s)\le2$ for $0<s<b$.
+% [heat_content_v3.pdf]
+In particular no graph pair is $k$-admissible for
+a constant $k\ge3$.
+% [heat_content_v3.pdf]
+\end{theoremB}
+
+ 
+\begin{theoremC}[Profiles and concentration]
+If $(\Graph,\mVD)$ is $n$-admissible and
+$f\ge0$, $g\ge0$ satisfy the concentration hypothesis
+of \autoref{thm:Schubr}, then
+$$M_{\e^{-t\Delta_{\Graph;\mVD}}f}(s)
+ \le\int_0^s \e^{-tH_n}g(r)\dd r,
+$$
+where $H_n$ is the positive radial operator of the
+associated pumpkin chain.
+For $f=g=\one$, this gives
+$$Q_{\Graph}(t)\le Q_{C_n}(t).
+$$
+% [heat_content_v3.pdf]
+
+For a combinatorially $k$-edge-connected presentation
+with one Dirichlet vertex, the edge lengths produce
+the profile $n(s)=\min\{k,2j(s)\}$ described in
+\autoref{sec:profiles}.
+% [heat_content_v3.pdf]
+Nevertheless arbitrarily high combinatorial
+edge-connectivity does not improve the sharp
+length-only bound on the interval with two Dirichlet boundary conditions without additional metric information.
+% [heat_content_v3.pdf]
+\end{theoremC}
+
+\begin{theoremD}[Elliptic and quantitative consequences]
+With $c=1$ in general, and $c=4$ whenever $\Graph$ is doubly edge-connected with respect to $\mVD$,
+$$
+\lambda_1(\Graph;\mVD)\ge\frac{c\pi^2}{4L^2},
+ \qquad
+ T(\Graph;\mVD)\le\frac{L^3}{3c}.
+$$
+% [heat_content_v3.pdf]
+With $\rho=\inr(\Graph;\mVD)$,
+$$
+\int_0^\infty
+   \bigl(\QDN L(t)-Q_{\Graph}(t)\bigr)\dd t
+ \ge\frac{(L-\rho)^3}{3}
+ \ge\frac{d_{\pGH}^3}{3}.
+$$
+% [heat_content_v3.pdf]
+The inradius coefficient and exponent are sharp;
+the pointed-distance exponent is sharp, but no
+optimality is claimed for its displayed coefficient.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Moreover,
+$$Q_{\Graph}(t)\le L\e^{-\lambda_1t},
+ \qquad
+ L^2\lambda_1\ge\frac{\pi^2}{4}
+       +C_*(1-\rho/L)^3.
+$$
+% [heat_content_v3.pdf]
+The stronger corresponding integrated-deficit and
+decay-rate estimates hold with $\rho$ replaced by
+the resistance radius.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+\end{theoremD}
+ 
+
+\begin{theoremE}[Heat trace]
+\begin{enumerate}[(i)]
+\item
+For the pitchfork with a Dirichlet stem of length $a$
+and two Neumann arms of length $2a$,
+$$\Trace_Y(t)>\ThDN{5a}(t)
+$$
+for all sufficiently small $t>0$, although
+$Q_Y(t)<\QDN{5a}(t)$ for every $t>0$.
+% [heat_content_v3.pdf]
+\item
+A doubled path with paired lengths
+$\ell_1,\dots,\ell_m$ satisfies
+$$\Trace_C(t)
+ =
+ \ThDN{L/2}(t)+\sum_{j=1}^m\ThDD{\ell_j}(t)
+ \le\ThDD L(t),
+$$
+strictly if $m>1$.
+% [heat_content_v3.pdf]
+\item
+If every degree of $\widehat{\Graph}$ is even, then
+$$\lambda_n(\Graph;\mVD)\ge\frac{n^2\pi^2}{L^2},
+ \qquad
+ \Trace_{\Graph}(t)\le\ThDD L(t).
+$$
+% [heat_content_v3.pdf]
+ {Equality of traces at one positive time holds
+precisely when the rooted quotient is a marked cycle.}
+\item
+In general,
+$$\lambda_n(\Graph;\mVD)\ge
+ \left(\frac{n\pi}{2L}\right)^2,
+ \qquad
+ \Trace_{\Graph}(t)\le\ThDD{2L}(t)
+ =\ThDN L(t)+\ThDD L(t).
+$$
+% [heat_content_v3.pdf]
+\end{enumerate}
+\end{theoremE}
+
+ 
+\subsection{Two rearrangement routes}
+
+Both this paper and \cite{Schubr} use decreasing
+rearrangement and the coarea inequality
+\eqref{eq:coarea-CS}.
+% [heat_content_v3.pdf]
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+The distinction is not between symmetrisation and a
+non-symmetrisation technique, but between two ways
+of propagating concentration in time.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+
+For arbitrary data, Schubr compares shifted resolvents,
+retains the integrated forcing, iterates the comparison,
+and passes to the heat semigroup by the exponential
+formula.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+For constant data, he also derives the continuous-time
+defect equation and proves strictness using its
+positive heat kernel.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+
+Our direct heat-flow calculation gives
+$$M_t=-A,\qquad M_{ss}=-1/B,
+ \qquad M_t\le n(s)^2M_{ss},
+$$
+and compares this inequality by an energy argument
+with weight $n^{-2}$.
+% [heat_content_v3.pdf]
+The new comparator is radial diffusion on a pumpkin
+chain realizing the multiplicity profile.
+% [heat_content_v3.pdf]
+We also extend Schubr's resolvent iteration \cite[Proposition~3.3]{Schubr} to this
+same profile, obtaining arbitrary-data concentration.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+No claim is made that variable multiplicities lie
+outside the scope of resolvent methods.
+
+\subsection{Relation to the elliptic comparison}
+
+The elliptic comparison in \cite{QFK} dominates inverse
+Laplacian kernels by $\min\{s,t\}$ on the terminal-mass
+interval, whereas the present comparison uses volumes
+of superlevel sets.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+The former retains inradius and resistance information;
+the latter retains level-set multiplicity and yields
+timewise concentration.
+% [heat_content_v3.pdf]
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+%The eigenvalue length--inradius comparison in \cite{QFK} is equivalent, through doubling, to Kennedy's earlier length--diameter comparison \cite{Kennedy}.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+The contributions emphasized in \cite{QFK} include
+the direct Green-kernel proof, the torsion comparison,
+the exact envelopes, and the sharp cubic refinements.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+%\begin{center}
+%\small
+%\begin{tabular}{@{}p{.18\linewidth}p{.36\linewidth}p{.36\linewidth}@{}}
+%\toprule
+% & Elliptic comparison & Profile comparison\\
+%\midrule
+%Coordinate
+%& Geodesic coordinate, with off-geodesic mass collapsed at $\rho$
+%& Superlevel volume $s$\\
+%Model
+%& Terminal-mass interval
+%& Radial pumpkin chain\\
+%Key inequality
+%& Domination by $\min\{\eta(x),\eta(y)\}$
+%& $AB\ge N^2\ge n(s)^2$\\
+%Output
+%& Bounds for $\lambda_1$ and $T$
+%& Timewise concentration and heat content\\
+%\bottomrule
+%\end{tabular}
+%\end{center}
+%% [heat_content_v3.pdf]
+%% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+%
+%The quantitative heat-content statements below use
+%
+%$$
+%T=\int_0^\infty Q_{\Graph}(t)\dd t,
+% \qquad
+% -\lim_{t\to\infty}t^{-1}\log Q_{\Graph}(t)=\lambda_1,
+%$$
+%
+%and are distinguished from the new timewise profile
+%comparisons.
+%% [heat_content_v3.pdf]
+
+\subsection{Attribution.} 
+ The mixed-interval concentration theorem,
+all-times heat-content inequality,
+constant-multiplicity-one defect formula,
+and single-positive-time rigidity theorem
+are due to Schubr \cite{Schubr}.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+His inverse-distribution regularity,
+survival-profile concavity, envelope
+differentiation, and shifted-resolvent
+iteration also provide analytic
+ingredients used here.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+
+The profile-dependent comparison extends
+that framework by introducing
+volume-dependent crossing bounds and
+their radial pumpkin-chain comparators.
+The quantitative integrated-deficit and
+decay-rate estimates use the elliptic
+length--inradius and resistance-radius
+results of \cite{QFK} and are identified
+as such.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+
+\bigskip
+
+\section{Preliminaries}
+
+\subsection{Setting and the Dirichlet quotient}
+
+Edges are intervals $[0,\ell_e]$ of positive length;
+loops and parallel edges are allowed.
+% [heat_content_v3.pdf]
+Interior Dirichlet points are made vertices by subdivision.
+% [heat_content_v3.pdf]
+Write
+$$H^1_{\mVD}(\Graph)
+ =
+ \{f\in C(\Graph):f|_e\in H^1(0,\ell_e),\
+                         f|_{\mVD}=0\}.
+$$
+% [heat_content_v3.pdf]
+
+ 
+The positive operator $\Delta_{\Graph;\mVD}$ is associated with
+$$\mathfrak a_{\Graph}(f,g)
+ =\sum_e\int_0^{\ell_e}f'_eg'_e\dd x
+$$
+on $H^1_{\mVD}(\Graph)$.
+% [heat_content_v3.pdf]
+Thus it acts as $-f''$ on edges, with Kirchhoff
+conditions outside $\mVD$ and Neumann conditions at
+degree-one vertices outside $\mVD$.
+% [heat_content_v3.pdf]
+ 
+
+An edge is a bridge if removing one of its interior
+points disconnects the graph.
+% [heat_content_v3.pdf]
+A graph is bridgeless if it has no such edge;
+articulation vertices are allowed.
+% [heat_content_v3.pdf]
+
+\begin{lemma}[Dirichlet quotient]\label{lem:quotient}
+Let $\widehat{\Graph}=\Graph/\mVD$, with root $o$.
+Then
+$$|\widehat{\Graph}|=L,\qquad
+ \dist_{\widehat{\Graph}}(x,o)=\dist_{\Graph}(x,\mVD),
+ \qquad
+ \deg o=\sum_{v\in\mVD}\deg v.
+$$
+% [heat_content_v3.pdf]
+The Dirichlet operators coincide under the canonical
+edgewise identification, so their heat contents and
+heat traces agree.
+% [heat_content_v3.pdf]
+\end{lemma}
+
+\begin{proof}
+The edgewise $L^2$ spaces agree, and continuity with
+zero values at $\mVD$ is exactly continuity with zero
+value at the identified root.
+% [heat_content_v3.pdf]
+Thus the form domains and forms agree.
+% [heat_content_v3.pdf]
+Paths to $\mVD$ project to paths to $o$, while a path
+stopped at its first visit to $o$ lifts to a path
+ending in $\mVD$.
+% [heat_content_v3.pdf]
+\end{proof}
+
+\begin{lemma}[Semigroup facts]\label{lem:semigroup}
+The following properties hold.
+% [heat_content_v3.pdf]
+\begin{enumerate}[(a)]
+\item
+The form domain embeds compactly in $L^2$, and
+$\Delta_{\Graph;\mVD}$ has a real orthonormal eigenbasis
+with $0<\lambda_1\le\lambda_2\le\cdots\to\infty$.
+% [heat_content_v3.pdf]
+\item
+The semigroup $(\e^{-t\Delta_{\Graph;\mVD}})_{t\ge 0}$ is positive
+and sub-Markovian; in particular $0\le u(t)\le1$.
+% [heat_content_v3.pdf]
+\item
+For $t>0$,
+$$\|\Delta_{\Graph;\mVD}\e^{-t\Delta_{\Graph;\mVD}}f\|_2
+ \le\frac{\|f\|_2}{et},
+$$
+and the semigroup is injective.
+% [heat_content_v3.pdf]
+\item
+Adding Dirichlet vertices decreases the semigroup
+in the order of positive operators and decreases
+heat content.
+% [heat_content_v3.pdf]
+\item
+The heat semigroup is positivity improving on
+each component of $\Graph\setminus\mVD$.
+% [heat_content_v3.pdf]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Compactness follows edgewise from Rellich's theorem,
+and positivity of the first eigenvalue follows from
+connectedness and the nonempty Dirichlet set.
+% [heat_content_v3.pdf]
+The form satisfies the Beurling--Deny criterion;
+Dirichlet-set monotonicity follows from the ideal
+property of the smaller form domain.
+% [heat_content_v3.pdf]
+The spectral theorem gives the smoothing estimate
+and injectivity, while irreducibility on each cut
+component gives positivity improvement
+\cite{Davies,Ouhabaz,Keller}.
+% [heat_content_v3.pdf]
+\end{proof}
+
+\subsection{Interval models}
+
+It is known \cite[Section~2]{BM} that for the mixed interval of length $b$,
+\begin{equation}\label{eq:DN}
+ \QDN b(t)
+ =
+ \sum_{m\ge0}\frac{8b}{(2m+1)^2\pi^2}
+ \e^{-(2m+1)^2\pi^2t/(4b^2)}.
+\end{equation}
+% [heat_content_v3.pdf]
+For the interval with two Dirichlet boundary conditions,
+\begin{equation}\label{eq:DD}
+ \QDD b(t)
+ =
+ \sum_{m\ge0}\frac{8b}{(2m+1)^2\pi^2}
+ \e^{-(2m+1)^2\pi^2t/b^2}.
+\end{equation}
+% [heat_content_v3.pdf]
+Consequently
+\begin{equation}\label{eq:scaling}
+ \QDN b(k^2t)=k\QDN{b/k}(t),
+ \qquad
+ \QDN b(4t)=\QDD b(t).
+\end{equation}
+% [heat_content_v3.pdf]
+Moreover,
+$$\frac{8b}{\pi^2}\e^{-\pi^2t/(4b^2)}
+ \le\QDN b(t)\le b \e^{-\pi^2t/(4b^2)}.
+$$
+% [heat_content_v3.pdf]
+The corresponding heat traces are
+$$\ThDN b(t)=\sum_{m\ge0}\e^{-\pi^2(m+1/2)^2t/b^2},
+ \qquad
+ \ThDD b(t)=\sum_{m\ge1}\e^{-\pi^2m^2t/b^2}.
+$$
+% [heat_content_v3.pdf]
+
+\subsection{Rearrangement}
+
+For a nonnegative measurable $f$ on a nonatomic
+space of measure $L$, let
+$$\mu_f(a)=|\{f>a\}|,\qquad
+ f^*(s)=\inf\{a\ge0:\mu_f(a)\le s\},
+ \qquad
+ M_f(s)=\int_0^sf^*(r)\dd r.
+$$
+% [heat_content_v3.pdf]
+We use
+\begin{equation}\label{eq:mass-max}
+ M_f(s)=\sup_{|E|=s}\int_E f
+\end{equation}
+and
+\begin{equation}\label{eq:mass-cont}
+ \|M_f-M_g\|_\infty\le\|f-g\|_1,
+ \qquad
+ \|f^*-g^*\|_\infty\le\|f-g\|_\infty,
+\end{equation}
+as well as $L^1$ and $L^2$ contractivity of
+rearrangement \cite{Bennett,HLP}.
+% [heat_content_v3.pdf]
+
+\subsection{Regularity of the survival profile}
+
+\begin{lemma}\label{lem:concavity}
+For every $t>0$, the survival profile $u(t)$ is
+positive off $\mVD$, satisfies $u_t<0$ almost
+everywhere, and is strictly concave on each edge.
+% [heat_content_v3.pdf]
+Every edge has at most one critical point,
+all level sets are finite, and $t\mapsto u(t)$
+is locally Lipschitz into $L^1$ and $H^1$.
+% [heat_content_v3.pdf]
+\end{lemma}
+
+ 
+\begin{proof}
+This is the survival-profile argument of
+\cite[Lemma 4.1]{Schubr}, written with the
+positive Laplacian convention.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+Sub-Markovianity gives $u(t+h)\le u(t)$, hence
+$$w(t):=-u_t(t)=\Delta_{\Graph;\mVD}u(t)\ge0.
+$$
+% [heat_content_v3.pdf]
+On each Dirichlet-cut component the operator
+has trivial kernel and $u(r)$ is nonzero by
+injectivity; therefore $w(r)$ is nonzero.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+For $0<r<t$,
+$$w(t)=\e^{-(t-r)\Delta_{\Graph;\mVD}}w(r),
+$$
+so positivity improvement gives $w(t)>0$
+almost everywhere.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+Thus $u_{xx}=u_t=-w<0$ on every open edge.
+% [heat_content_v3.pdf]
+
+Spectral calculus gives
+$$
+u\in C^\infty((0,\infty);D(\Delta_{\Graph;\mVD}^m))
+ \qquad(m\ge1),
+$$
+with locally uniform bounds.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+In particular $u_t$ is locally bounded in
+$D(\Delta_{\Graph;\mVD}^{1/2})=H^1_{\mVD}(\Graph)$,
+which proves local Lipschitz continuity into
+$H^1$, and hence into $L^\infty$ and $L^1$.
+% [heat_content_v3.pdf]
+
+Strict concavity gives at most one critical
+point on each edge.
+% [heat_content_v3.pdf]
+A zero value at a non-Dirichlet vertex would
+give positive outgoing derivatives on all
+incident edges, contrary to Kirchhoff.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+\end{proof}
+ 
+
+\begin{defi}\label{def:admissible-function}
+An admissible function is a continuous nonnegative
+function $v$ on $\Graph$, vanishing on $\mVD$,
+which is $C^1$ on every closed edge and has only
+finitely many critical points on every edge.
+% [heat_content_v3.pdf]
+A positive level $a<\max v$ is regular if its
+preimages are edge-interior points with
+$v'\ne0$.
+% [heat_content_v3.pdf]
+At such a level define
+$$
+N_v(a)=\#\{v=a\},\qquad
+ A_v(a)=\sum_{v(x)=a}|v'(x)|,\qquad
+ B_v(a)=\sum_{v(x)=a}|v'(x)|^{-1}.
+$$
+% [heat_content_v3.pdf]
+\end{defi}
+
+\section{Level sets and admissible multiplicities}
+
+\begin{defi}
+Let $n:(0,L)\to\N$ be a step function with finitely
+many intervals of constancy.
+% [heat_content_v3.pdf]
+The pair $(\Graph,\mVD)$ is $n$-admissible if
+$$
+N_v(a)\ge n(|\{v>a\}|)
+$$
+for every admissible $v$ and every regular level
+$a$.
+% [heat_content_v3.pdf]
+For $n\equiv k$, we speak of $k$-admissibility.
+% [heat_content_v3.pdf]
+\end{defi}
+
+\begin{lemma}\label{lem:DS}
+Every pair is $1$-admissible, and the following
+are equivalent:
+\begin{enumerate}[(a)]
+\item every bridge separates Dirichlet vertices;
+\item $\widehat{\Graph}$ is bridgeless;
+\item $(\Graph,\mVD)$ is $2$-admissible.
+\end{enumerate}
+% [heat_content_v3.pdf]
+\end{lemma}
+
+\begin{proof}
+Connectedness and the intermediate value theorem
+give $1$-admissibility.
+% [heat_content_v3.pdf]
+Identification of $\mVD$ closes a cycle through
+each bridge that has Dirichlet vertices on both
+sides, and creates no new bridges.
+% [heat_content_v3.pdf]
+This proves (a)$\Leftrightarrow$(b).
+% [heat_content_v3.pdf]
+
+If a regular level has one preimage $x$, then
+$\Graph\setminus\{x\}$ is separated into
+$\{v>a\}$ and $\{v<a\}$, and the former has
+no Dirichlet vertex.
+% [heat_content_v3.pdf]
+Thus (a) implies (c).
+% [heat_content_v3.pdf]
+
+ 
+Conversely, suppose (a) fails and choose a bridge
+$e=[0,\ell_e]$ and $y_0\in(0,\ell_e)$ such that
+the component beyond $y_0$ contains no Dirichlet
+vertex.
+% [heat_content_v3.pdf]
+Fix $a>0$, put $c=a\ell_e/y_0>a$, and define
+$v(y)=ay/y_0$ on the bridge.
+% [heat_content_v3.pdf]
+Initially assign constant value $c$ to the other
+edges on the Dirichlet-free side and zero to
+the edges on the other side.
+% [heat_content_v3.pdf]
+
+Replace every constant edge profile $c$ by
+$$
+c+\varepsilon_e\sin^2(\pi y/\ell_e)
+$$
+and every constant zero edge profile by
+$$
+\varepsilon_e\sin^2(\pi y/\ell_e),
+ \qquad 0<\varepsilon_e<a.
+$$
+The resulting function is admissible, with
+unchanged vertex values, and all modified edges
+remain strictly above or below $a$.
+Its level set $\{v=a\}$ is the single regular
+point $y_0$.
+This disproves $2$-admissibility. 
+\end{proof}
+
+\begin{prop}\label{prop:max-two}
+Let $b=\max_e\ell_e$.
+Every admissible profile satisfies
+$n(s)\le2$ for $0<s<b$.
+% [heat_content_v3.pdf]
+\end{prop}
+
+ 
+\begin{proof}
+Fix $s\in(0,b)$ and an edge $e_0$ of length $b$.
+On $e_0$ put $v(y)=\sin^2(\pi y/b)$ and choose
+$a\in(0,1)$ so that
+$$
+b\left(1-\frac2\pi\arcsin\sqrt a\right)=s.
+$$
+% [heat_content_v3.pdf]
+On every other edge put
+$$
+v(y)=\varepsilon_e\sin^2(\pi y/\ell_e),
+ \qquad 0<\varepsilon_e<a.
+$$
+This is admissible, its superlevel set at $a$
+has volume $s$, and that level has exactly two
+regular preimages.
+Hence $n(s)\le2$.
+\end{proof}
+ 
+
+Theorem B follows from \autoref{lem:DS} and
+\autoref{prop:max-two}.
+% [heat_content_v3.pdf]
+Failure of admissibility alone does not disprove
+a heat-content bound; the degenerating pumpkins
+in \autoref{sec:profiles} supply a separate
+counterexample to a constant-$k$ comparison
+for $k>2$.
+% [heat_content_v3.pdf]
+
+\section{Pumpkin chains and concentration}
+
+\subsection{Radial reduction}
+
+Let $0=s_0<\cdots<s_r=L$ and let $n=n_j$ on
+$(s_{j-1},s_j)$.
+% [heat_content_v3.pdf]
+The pumpkin chain $C_n$ joins vertices
+$o_0,\dots,o_r$ by $n_j$ parallel edges of
+length $(s_j-s_{j-1})/n_j$ between
+$o_{j-1}$ and $o_j$.
+% [heat_content_v3.pdf]
+The vertex $o_r$ is Dirichlet and all other
+conditions are Kirchhoff.
+% [heat_content_v3.pdf]
+On the $j$th pumpkin the volume coordinate is
+$s=s_{j-1}+n_jy$.
+% [heat_content_v3.pdf]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+ \coordinate (a) at (0,0);
+ \coordinate (b) at (2,0);
+ \coordinate (c) at (4,0);
+ \draw (a) to[bend left=28] (b);
+ \draw (a) to[bend right=28] (b);
+ \draw (b) to[bend left=28] (c);
+ \draw (b) to[bend right=28] (c);
+ \fill (a) circle (2pt) node[below] {$o_0$};
+ \fill (b) circle (2pt) node[below] {$o_1$};
+ \fill (c) circle (2pt) node[below] {$o_2\in\mVD$};
+\end{tikzpicture}
+\caption{A doubled path: its heat content is $\QDD L$.}
+% [heat_content_v3.pdf]
+\end{figure}
+
+ 
+Put
+$$
+a(s)=n(s)^2,\qquad \omega(s)=a(s)^{-1}.
+$$
+The positive radial operator $H_n$ on $L^2(0,L)$
+is associated with
+$$
+\mathfrak a_n(z,\zeta)
+ =
+ \int_0^L a z'\zeta'\dd s,
+ \qquad
+ \mathcal H_N=\{z\in H^1(0,L):z(L)=0\}.
+$$
+% [heat_content_v3.pdf]
+Explicitly,
+$$
+H_nz=-(az')',
+\qquad
+D(H_n)
+ =
+ \{z\in\mathcal H_N:
+       az'\in H^1(0,L),\ (az')(0)=0\}.
+$$
+% [heat_content_v3.pdf]
+
+On $L^2((0,L),\omega\dd s)$ let $B_n$ be associated
+with
+$$
+\mathfrak b(W,\Psi)=\int_0^L W'\Psi'\dd s,
+ \qquad
+ \mathcal H_D=\{W\in H^1(0,L):W(0)=0\}.
+$$
+Then
+$$
+B_nW=-aW'',
+ \qquad
+ D(B_n)=\{W\in H^2(0,L):W(0)=0,\ W'(L)=0\}.
+$$
+Thus temperature and integrated mass have
+reversed mixed boundary conditions.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+ 
+
+\begin{lemma}[Symmetric reduction]\label{lem:radial}
+Let $S$ be the subspace of functions taking equal
+values at corresponding points of parallel edges,
+and let $(U_nz)(p)=z(s(p))$.
+% [heat_content_v3.pdf]
+Then $U_n$ is unitary from $L^2(0,L)$ onto $S$,
+preserves the corresponding forms, and
+$$
+ {\e^{-t\Delta_{C_n}}U_n=U_n\e^{-tH_n}}.
+$$
+% [heat_content_v3.pdf]
+In particular, with $z(t)= {\e^{-tH_n}}\one$,
+$$
+Q_{C_n}(t)=\int_0^Lz(s,t)\dd s.
+$$
+% [heat_content_v3.pdf]
+\end{lemma}
+
+\begin{proof}
+On a pumpkin, $ds=n_j\dd y$, so the $L^2$ norm
+is preserved and the energy becomes
+$\int n_j^2|z_s|^2\dd s$.
+% [heat_content_v3.pdf]
+Averaging over the parallel edges preserves the
+form domain and makes the symmetric and
+antisymmetric parts orthogonal for both the
+form and the $L^2$ inner product.
+% [heat_content_v3.pdf]
+Therefore $S$ reduces the graph operator
+\cite{Kato,Ouhabaz}.
+% [heat_content_v3.pdf]
+\end{proof}
+
+\begin{lemma}\label{lem:model-primitive}
+For $z(t)= {\e^{-tH_n}}\one$ and
+$V(s,t)=\int_0^sz(r,t)\dd r$,
+$$
+V_t=aV_{ss},
+ \qquad V(0,t)=0,\qquad V_s(L,t)=0.
+$$
+% [heat_content_v3.pdf]
+For $t>0$,
+$$
+\|H_nz(t)\|_2\le\frac{\sqrt L}{et},
+ \qquad
+ \|az_s(t)\|_\infty\le\frac{L}{et},
+$$
+and $V_s$ is Lipschitz in $s$.
+% [heat_content_v3.pdf]
+\end{lemma}
+
+\begin{proof}
+Integrating $z_t=(az_s)_s$ and using the
+zero flux at $0$ gives $V_t=az_s$.
+% [heat_content_v3.pdf]
+The bounds follow from spectral calculus and
+$$
+az_s(s)=\int_0^s z_t(r)\dd r.
+$$
+% [heat_content_v3.pdf]
+\end{proof}
+
+ 
+\begin{lemma}[Decreasing radial cone]\label{lem:cone}
+If $g\ge0$ is nonincreasing and $h>0$, then
+$z=(I+hH_n)^{-1}g$ is nonnegative and
+nonincreasing, and
+$$
+\int_0^s z(r)\dd r
+ =
+ (I+hB_n)^{-1}
+ \left(\int_0^\cdot g(r)\dd r\right)(s).
+$$
+The radial heat semigroup also preserves the
+nonnegative decreasing cone.
+\end{lemma}
+
+\begin{proof}
+First suppose $g$ is smooth and decreasing.
+Positivity gives $z\ge0$.
+Put $p=az'$.
+From $z-hp'=g$ we get
+$$
+\frac pa-hp''=g'\le0.
+$$
+Here $p\in H^2$, because $p'=(z-g)/h\in H^1$.
+Also $p(0)=0$, and $p(L)\le0$ follows from
+$z\ge0$ and $z(L)=0$.
+Testing with $p_+$ yields
+$$
+\int_0^L\frac{p_+^2}{a}\dd s
+ +h\int_0^L|(p_+)'|^2\dd s\le0.
+$$
+Thus $z'\le0$.
+Approximation by nonnegative smooth decreasing
+functions proves the general case.
+
+For $V(s)=\int_0^sz$ and $G(s)=\int_0^sg$,
+integration gives
+$$
+V-haV''=G,\qquad V(0)=0,\quad V'(L)=0,
+$$
+which is the claimed identity.
+The heat assertion follows from repeated
+resolvents and the exponential formula.
+\end{proof}
+ 
+
+\subsection{Arbitrary-data concentration}
+
+ 
+\begin{theo}[Profile-dependent concentration]
+\label{thm:concentration}
+Assume that $(\Graph,\mVD)$ is $n$-admissible.
+Let $f\ge0$ belong to $L^2(\Graph)$ and
+$g\ge0$ be nonincreasing in $L^2(0,L)$, with
+$$
+M_f(s)\le\int_0^sg(r)\dd r.
+$$
+Then
+$$
+M_{\e^{-t\Delta_{\Graph;\mVD}}f}(s)
+ \le\int_0^s \e^{-tH_n}g(r)\dd r
+ \qquad(t\ge0,\ 0\le s\le L).
+$$
+In particular one may take $g=f^*$.
+
+For $f=g=\one$,
+$$
+Q_{\Graph}(t)\le Q_{C_n}(t).
+$$
+% [heat_content_v3.pdf]
+Writing $u=\e^{-t\Delta_{\Graph;\mVD}}f$ and
+$z=\e^{-tH_n}g$, one also has
+$$
+\|u\|_\infty\le\|z\|_\infty,
+ \qquad
+ \int_{\Graph}\Phi(u)\dd x
+ \le\int_0^L\Phi(z)\dd s
+$$
+for every nondecreasing convex $\Phi$ with
+$\Phi(0)=0$ for which the expressions are defined.
+\end{theo}
+
+\begin{proof}
+We extend Schubr's shifted-resolvent proof
+\cite[Proposition 3.3]{Schubr}.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+First let $f$ be strictly positive and a
+nonconstant polynomial on each closed edge, and
+put
+$$
+u=(I+h\Delta_{\Graph;\mVD})^{-1}f,\qquad U=M_u.
+$$
+The resolvent profile is positive off $\mVD$,
+analytic and nonconstant on every edge, with
+finitely many critical points; moreover
+$U\in W^{2,\infty}(0,L)$
+\cite[Lemmas 3.1--3.2]{Schubr}.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+
+At a regular level $b$, with $s=|\{u>b\}|$,
+integration of $u-hu''=f$ gives
+$$
+U(s)+hA(b)=\int_{\{u>b\}}f\le M_f(s).
+$$
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+Coarea and admissibility give
+$$
+U''(s)=-1/B(b),\qquad A(b)B(b)\ge N(b)^2\ge a(s).
+$$
+% [heat_content_v3.pdf]
+Hence
+$$
+U-haU''\le M_f,\qquad U(0)=0,\quad U'(L)=0.
+$$
+Let $R_h=(I+hB_n)^{-1}$ and $Z=U-R_hM_f$.
+Multiplication by $Z_+/a$ and integration give
+$$
+\int_0^L\frac{Z_+^2}{a}\dd s
+ +h\int_0^L|(Z_+)'|^2\dd s\le0.
+$$
+Therefore
+$$
+M_{(I+h\Delta_{\Graph;\mVD})^{-1}f}\le R_hM_f.
+$$
+The forcing class used above is dense in the
+nonnegative cone of $L^2(\Graph)$
+\cite[Lemma 3.1]{Schubr}.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+For completeness, on each edge approximate
+$\sqrt f$ in $L^4$ by polynomials $q_j$ and use
+$q_j^2+\varepsilon_j(1+x/\ell_e)$.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+The mass-continuity estimate
+\eqref{eq:mass-cont}, resolvent contractivity,
+and the $L^\infty$ contraction property of
+$R_h$ extend the inequality to all nonnegative
+$f\in L^2$.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+
+Set
+$$
+u_m=(I+h\Delta_{\Graph;\mVD})^{-m}f,
+ \qquad z_m=(I+hH_n)^{-m}g.
+$$
+\autoref{lem:cone} gives
+$$M_{u_m}\le R_hM_{u_{m-1}},
+ \qquad M_{z_m}=R_hM_{z_{m-1}}.
+$$
+Induction yields $M_{u_m}\le M_{z_m}$.
+With $h=t/m$, let $m\to\infty$ in the exponential
+formula and use \eqref{eq:mass-cont}.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+
+The $L^\infty$ claim follows by dividing by $s$
+and sending $s\downarrow0$.
+For the convex claim use
+$$
+\int(q-b)_+
+ =\max_{0\le s\le L}(M_q(s)-bs)
+$$
+and the positive-part representation of convex
+functions.
+% [heat_content_v3.pdf]
+\end{proof}
+ 
+
+\begin{cor}\label{cor:constant-k}
+If $(\Graph,\mVD)$ is $k$-admissible, then
+$$Q_{\Graph}(t)
+ \le\QDN L(k^2t)
+ =k\QDN{L/k}(t).
+$$
+% [heat_content_v3.pdf]
+\end{cor}
+
+\subsection{ {An alternative direct proof for constant data}}
+
+For $u(t)=(\e^{-t\Delta_{\Graph;\mVD}})_{t\ge 0}\one$,
+let $\Lambda_t$ be the finite set of its
+vertex and critical values.
+% [heat_content_v3.pdf]
+
+\begin{lemma}\label{lem:inverse}
+Every positive level outside $\Lambda_t$ is
+regular.
+% [heat_content_v3.pdf]
+The distribution function, restricted to
+$[0,\max u(t)]$, is continuous and strictly
+decreasing from $L$ to $0$, and its inverse
+$u^*(\cdot,t)$ is Lipschitz.
+% [heat_content_v3.pdf]
+At regular mass coordinates,
+$$(u^*)_s=-1/B.
+$$
+% [heat_content_v3.pdf]
+\end{lemma}
+
+\begin{proof}
+Strict concavity makes every level set finite;
+connectedness gives strict decrease of the
+distribution function.
+% [heat_content_v3.pdf]
+ 
+Tracking the monotone branches with their
+orientations gives, for $b$ close to a regular
+level $a_0$,
+$$\mu(b,t)-\mu(a_0,t)
+ =-\int_{a_0}^bB(r,t)\dd r.
+$$
+% [heat_content_v3.pdf]
+This identity is valid on either side of $a_0$.
+The inverse derivative is therefore $-1/B$.
+% [heat_content_v3.pdf]
+Since $B\ge\|u_x\|_\infty^{-1}$, the inverse
+is Lipschitz across the finitely many exceptional
+coordinates as well.
+% [heat_content_v3.pdf]
+This is the same inverse-distribution mechanism
+as in \cite[Lemma 3.2]{Schubr}.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+\end{proof}
+
+ 
+\begin{lemma}[Flux identity]\label{lem:flux}
+At every regular positive level $a$,
+$$\int_{\{u(t)>a\}}\Delta_{\Graph;\mVD}u(t)\dd x=A(a,t),
+ \qquad
+ \int_{\{u(t)>a\}}u_t(t)\dd x=-A(a,t).
+$$
+% [heat_content_v3.pdf]
+\end{lemma}
+ 
+
+\begin{proof}
+Each boundary crossing contributes
+$-|u'|$ to the integral of $u''$.
+% [heat_content_v3.pdf]
+At interior vertices of the superlevel set,
+the contributions cancel by Kirchhoff.
+% [heat_content_v3.pdf]
+\end{proof}
+
+\begin{lemma}\label{lem:envelope}
+For
+$$M(s,t)=\int_0^su^*(r,t)\dd r,
+$$
+one has, at regular mass coordinates,
+$$M_t=-A,\qquad M_{ss}=-1/B.
+$$
+% [heat_content_v3.pdf]
+The function $M$ is locally Lipschitz on
+$[0,L]\times(0,\infty)$.
+% [heat_content_v3.pdf]
+\end{lemma}
+
+\begin{proof}
+Time Lipschitz continuity follows from
+\eqref{eq:mass-cont}; spatial Lipschitz
+continuity follows from $0\le u\le1$.
+% [heat_content_v3.pdf]
+For fixed $s$, bracket the time difference of
+$M$ by integrating the difference of $u$ over
+the old and new maximizing superlevel sets.
+% [heat_content_v3.pdf]
+Their symmetric difference lies in a shrinking
+band around a null level set, because $u$ and
+$u^*$ converge uniformly as time varies.
+% [heat_content_v3.pdf]
+Both difference quotients therefore converge
+to the integral of $u_t$ over the maximizing
+set, which is $-A$ by \autoref{lem:flux}.
+% [heat_content_v3.pdf]
+The spatial derivative identity follows from
+\autoref{lem:inverse}.
+% [heat_content_v3.pdf]
+ {This envelope argument is also given in
+\cite[Section 4]{Schubr}.}
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+\end{proof}
+
+\begin{proof}[Direct proof of the constant-data case]
+Let $Z=M-V$.
+% [heat_content_v3.pdf]
+The boundary conditions are
+$$Z(0,t)=0,\qquad Z_s(L,t)=0.
+$$
+% [heat_content_v3.pdf]
+At almost every mass coordinate,
+$$Z_t=-A-aV_{ss}
+ \le-\frac aB-aV_{ss}
+ =aZ_{ss}.
+$$
+% [heat_content_v3.pdf]
+Set
+$$E(t)=\frac12\int_0^LZ_+(s,t)^2a(s)^{-1}\dd s.
+$$
+% [heat_content_v3.pdf]
+Using local regularity and integration by parts,
+$$E'(t)
+ \le\int_0^LZ_+Z_{ss}\dd s
+ =-\int_0^L\one_{\{Z>0\}}Z_s^2\dd s
+ \le0.
+$$
+% [heat_content_v3.pdf]
+As $t\downarrow0$, both $M(\cdot,t)$ and
+$V(\cdot,t)$ converge uniformly to $s\mapsto s$,
+so $E(t)\to0$.
+% [heat_content_v3.pdf]
+Hence $Z\le0$.
+% [heat_content_v3.pdf]
+\end{proof}
+
+ 
+\begin{rem}
+For $n\equiv1$, the arbitrary-data theorem
+is Schubr's concentration theorem.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+The direct proof for $\one$ exploits the
+additional concavity and finite-level
+structure of the survival profile.
+% [heat_content_v3.pdf]
+The resolvent approximation avoids requiring
+these properties for the heat evolution of
+general data.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+Analyticity alone is not used as a substitute
+for a justified treatment of constant edge
+profiles or level plateaux.
+\end{rem}
+ 
+
+\section{Defect, strictness, and equality}
+
+ 
+\begin{prop}[Profile-dependent defect]
+\label{prop:defect}
+For constant initial data, set $W=V-M\ge0$.
+There is a measurable nonnegative function $F_n$,
+locally bounded on positive-time cylinders, such that
+$$
+W_t+B_nW=F_n,
+ \qquad W(0,t)=0,\quad W_s(L,t)=0.
+$$
+At regular levels,
+\begin{equation}\label{eq:defect}
+ F_n
+ =
+ A-\frac{n(s)^2}{B}
+ =
+ \frac1B\left(
+ N^2-n(s)^2+
+ \sum_{i<j}\frac{(p_i-p_j)^2}{p_ip_j}
+ \right).
+\end{equation}
+% [heat_content_v3.pdf]
+
+Let $K_n(t;s,y)$ be the kernel of $\e^{-tB_n}$
+with respect to $\omega(y)\dd y$.
+Then
+\begin{equation}\label{eq:duhamel}
+ W(s,t)
+ =
+ \int_0^t\int_0^L
+ K_n(t-r;s,y)F_n(y,r)\omega(y)\dd y\dd r,
+\end{equation}
+and $W(L,t)=Q_{C_n}(t)-Q_{\Graph}(t)$.
+% [heat_content_v3.pdf]
+Furthermore,
+\begin{equation}\label{eq:integrated-defect}
+ \int_0^\infty W(s,t)\dd t
+ =
+ \int_0^\infty\int_0^L
+ \min\{s,y\}F_n(y,r)\omega(y)\dd y\dd r.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+The identities for $M_t,M_{ss}$ and $V_t$
+give $W_t-aW_{ss}=A-a/B$.
+% [heat_content_v3.pdf]
+Expanding $AB-N^2$ gives \eqref{eq:defect}.
+% [heat_content_v3.pdf]
+The spatial Sobolev and time-Lipschitz
+regularity show that the equation holds
+almost everywhere without a singular residual.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+Also $0\le F_n\le A$, so it is locally bounded
+for positive times.
+% [heat_content_v3.pdf]
+
+For $0<\varepsilon<t$, variation of constants
+in $L^2(\omega\dd s)$ gives
+$$W(t)
+ =
+ \e^{-(t-\varepsilon)B_n}W(\varepsilon)
+ +
+ \int_\varepsilon^t \e^{-(t-r)B_n}F_n(r)\dd r.
+$$
+The identity has continuous spatial
+representatives, including at $L$.
+Away from the final time use smoothing;
+on a final strip of width $\delta$, use
+the $L^\infty$ contraction property and the
+local bound on $F_n$, obtaining a uniform
+bound $\delta\sup\|F_n(r)\|_\infty$.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+
+The initial term tends uniformly to zero,
+because $W(\varepsilon)\to0$ uniformly.
+% [heat_content_v3.pdf]
+Positivity and monotone convergence yield
+\eqref{eq:duhamel}.
+
+The inverse of $B_n$, with kernel relative
+to $\omega\dd s$, has kernel $\min\{s,y\}$:
+$$B_n^{-1}f(s)
+ =
+ \int_0^L\min\{s,y\}f(y)\omega(y)\dd y.
+$$
+Tonelli's theorem gives
+\eqref{eq:integrated-defect}.
+\end{proof}
+
+\begin{rem}
+For $n\equiv1$, these are Schubr's
+continuous-time and integrated defect identities.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+For $n\equiv k$, the integrated formula
+contains the factor $k^{-2}$ through
+$\omega=k^{-2}$.
+For variable profiles, the defect separates
+crossings beyond the prescribed profile from
+unequal crossing slopes.
+\end{rem}
+ 
+
+\begin{lemma}\label{lem:root-strict}
+Let $k\in\{1,2\}$ and suppose
+$(\Graph,\mVD)$ is $k$-admissible.
+% [heat_content_v3.pdf]
+If $\deg o>k$, then
+$$Q_{\Graph}(t)<\QDN L(k^2t)
+ \qquad(t>0).
+$$
+% [heat_content_v3.pdf]
+\end{lemma}
+
+\begin{proof}
+At every Dirichlet incidence, strict concavity,
+positivity, and the zero endpoint value imply
+a positive derivative away from the vertex.
+% [heat_content_v3.pdf]
+Disjoint short germ neighbourhoods therefore
+cross every sufficiently small positive level.
+% [heat_content_v3.pdf]
+Thus $N\ge\deg o>k$ on a positive-width level
+band at every positive time, and the defect
+is positive on a set of positive mass measure.
+% [heat_content_v3.pdf]
+Measurability and Fubini give positivity on
+a set of positive space--time measure before
+any prescribed time.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+The mixed heat kernel is strictly positive
+for positive times at $s,y\in(0,L]$, so
+\eqref{eq:duhamel} gives the result.
+% [heat_content_v3.pdf]
+\end{proof}
+
+For $k=1$, complete rigidity is
+\autoref{thm:Schubr}; the remaining topology
+argument is due to Schubr.
+% [heat_content_v3.pdf]
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+
+\begin{proof}[Proof of Theorem A]
+Because $\Graph$ is doubly edge-connected with respect to $\mVD$,  $2$-admissibility holds.
+% [heat_content_v3.pdf]
+Apply \autoref{cor:constant-k} and
+\eqref{eq:scaling}.
+% [heat_content_v3.pdf]
+Strictness for $\deg o\ge3$ follows from
+\autoref{lem:root-strict}, and doubled paths
+attain the bound by \eqref{eq:regular-pumpkin}.
+% [heat_content_v3.pdf]
+
+ 
+A marked cycle is not isometric as a metric
+space to the interval with two Dirichlet boundary conditions: their diameters
+are $L/2$ and $L$.
+Cutting the cycle at its Dirichlet root
+instead gives a canonical identification
+of its operator with operator on the interval with two Dirichlet boundary conditions, proving equality of their heat
+contents and traces.
+% [heat_content_v3.pdf]
+ 
+
+Equality forces $\deg o\le2$.
+% [heat_content_v3.pdf]
+The case $\deg o=1$ would give a Dirichlet
+leaf in the quotient and hence a bridge,
+contrary to the property that $\Graph$ is doubly edge-connected with respect to $\mVD$.
+% [heat_content_v3.pdf]
+Thus $\deg o=2$.
+% [heat_content_v3.pdf]
+\end{proof}
+
+ 
+\begin{exa}[Splitting the Dirichlet root]
+\label{ex:root-splitting}
+Take a circle of length $2a$ and attach two
+pendant edges of length $b$ at a vertex $v$.
+Impose Dirichlet conditions at the two
+pendant endpoints.
+Every bridge separates Dirichlet vertices,
+so $\Graph$ is doubly edge-connected with respect to $\mVD$.
+
+Identifying the two endpoints gives a doubled
+path with paired lengths $a,b$.
+By \autoref{lem:quotient},
+$$Q_{\Graph}(t)
+ =
+ 2\QDN{a+b}(t)
+ =
+ \QDD{2(a+b)}(t).
+$$
+% [heat_content_v3.pdf]
+The original graph is neither an interval with two Dirichlet boundary conditions nor a doubled path with one Dirichlet terminal vertex.
+Therefore a complete equality classification
+must be stated on the Dirichlet quotient,
+or allow splittings of its Dirichlet root.
+\end{exa}
+
+\begin{conj}[Rigidity on the Dirichlet quotient]
+\label{conj:rigidity}
+Assume that $\Graph$ is doubly edge-connected with respect to $\mVD$.
+If $Q_{\Graph}(t_0)=\QDD L(t_0)$ for some
+$t_0>0$, then $(\widehat{\Graph},o)$ is a
+doubled path rooted at a terminal vertex,
+up to non-Dirichlet degree-two subdivisions.
+\end{conj}
+
+Conversely, every pair with such a quotient
+attains the heat-content bound for the interval with two Dirichlet boundary conditions.
+% [heat_content_v3.pdf]
+In terms of the original pair this includes
+connected realizations obtained by splitting
+the terminal Dirichlet root, as in
+\autoref{ex:root-splitting}.
+
+The defect identity forces $N=2$ and equal
+crossing slopes for almost every mass--time
+pair before $t_0$.
+% [heat_content_v3.pdf]
+The unresolved step is to convert this
+analytic information into a global
+two-sheeted metric structure.
+An isometric involution is not assumed
+without proving that step.
+ 
+
+\section{Spectral, torsional, and quantitative consequences}
+
+\subsection{Elliptic quantities determined by heat content}
+
+For a normalized nonnegative ground state $\psi$,
+\begin{equation}\label{eq:spectral-Q}
+ \e^{-\lambda_1t}
+ \left(\int_{\Graph}\psi\dd x\right)^2
+ \le Q_{\Graph}(t)
+ \le L\e^{-\lambda_1t},
+ \qquad
+ \int_0^\infty Q_{\Graph}(t)\dd t=T(\Graph;\mVD).
+\end{equation}
+% [heat_content_v3.pdf]
+The first integral is positive even when the
+Dirichlet operator is reducible, since $\psi$
+is nonnegative and nonzero.
+% [heat_content_v3.pdf]
+
+\begin{prop}
+With $c=1$ in general, and $c=4$ whenever $\Graph$ is doubly edge-connected with respect to $\mVD$,
+\[
+\lambda_1\ge\frac{c\pi^2}{4L^2},
+ \qquad
+ T\le\frac{L^3}{3c}.
+\]
+% [heat_content_v3.pdf]
+\end{prop}
+
+\begin{proof}
+Use $Q_{\Graph}\le\QDN L(ct)$, compare the
+large-time exponential rate in
+\eqref{eq:spectral-Q}, and integrate
+\eqref{eq:DN}.
+% [heat_content_v3.pdf]
+Since
+$\sum_{m\ge0}(2m+1)^{-4}=\pi^4/96$,
+the model integral is $L^3/(3c)$.
+% [heat_content_v3.pdf]
+\end{proof}
+
+\subsection{The terminal-mass framework}
+
+ 
+For $0<\rho\le L$, write
+$$\dmu{L,\rho}
+ =
+\dd x|_{[0,\rho]}+(L-\rho)\delta_\rho.
+$$
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Let $A_{L,\rho}$ be the positive operator
+in $L^2([0,\rho],\dmu{L,\rho})$ associated
+with
+$$\mathcal E(v)=\int_0^\rho|v'|^2\dd x,
+ \qquad v\in H^1(0,\rho),\quad v(0)=0,
+$$
+where the value at the atom is the trace
+$v(\rho)$.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Set
+$$\Lambda(L,\rho)=\lambda_1(A_{L,\rho}),
+$$
+$$\Ttm(L,\rho)
+ =
+ \langle\one,A_{L,\rho}^{-1}\one
+ \rangle_{L^2(\dmu{L,\rho})}
+ =
+ \frac{L^3-(L-\rho)^3}{3},
+$$
+and
+$$\Qtm(L,\rho;t)
+ =
+ \langle\one,\e^{-tA_{L,\rho}}\one
+ \rangle_{L^2(\dmu{L,\rho})}.
+$$
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+The inverse kernel is $\min\{s,t\}$, and
+$\Lambda(L,\rho)=k^2$, where
+$$\cot(k\rho)=k(L-\rho),
+ \qquad 0<k\rho\le\pi/2.
+$$
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+ 
+
+\begin{lemma}[Distance-preserving cutting]
+\label{lem:cut}
+For a graph rooted at $o$, there is a finite
+rooted tree $\Tree$ of the same length and
+the same root distances, under the edgewise
+identification, such that
+$$\lambda_1(\Tree;\{o\})
+ \le\lambda_1(\Graph;\{o\}),
+ \qquad
+ T(\Tree;\{o\})\ge T(\Graph;\{o\}).
+$$
+% [heat_content_v3.pdf]
+\end{lemma}
+
+\begin{proof}
+Choose a shortest-path spanning tree and put
+$r(v)=\dist(o,v)$.
+% [heat_content_v3.pdf]
+For a non-tree edge $e=vw$ of length $\ell$,
+cut at
+$$x_e=\frac{r(w)+\ell-r(v)}2\in[0,\ell].
+$$
+% [heat_content_v3.pdf]
+The two pieces become pendants with natural
+tips and retain the original root distances.
+% [heat_content_v3.pdf]
+ {For an endpoint cut, detach the incidence
+and omit the zero-length piece.}
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+The original form domain is a subspace of
+the cut form domain, with the same energy
+and $L^2$ norm.
+% [heat_content_v3.pdf]
+Min--max and the variational formula
+$$T=\max_v\left(2\int v-\int|v'|^2\right)
+$$
+give the inequalities.
+% [heat_content_v3.pdf]
+\end{proof}
+
+\begin{prop}[Length--inradius comparison]
+\label{prop:inradius}
+With $\rho=\inr(\Graph;\mVD)$,
+$$T(\Graph;\mVD)\le\Ttm(L,\rho),
+ \qquad
+ \lambda_1(\Graph;\mVD)\ge\Lambda(L,\rho).
+$$
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+ {Both inequalities are strict when $\rho<L$;
+at fixed $L,\rho$ their bounds are sharp envelopes.}
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+\end{prop}
+
+\begin{proof}
+Pass to the quotient and apply
+\autoref{lem:cut}.
+% [heat_content_v3.pdf]
+On a rooted tree the Green kernel is
+$$K(x,y)=\dist(o,x\wedge y).
+$$
+% [heat_content_v3.pdf]
+Choose a root geodesic $P$ of length $\rho$
+and set
+$$\eta(x)=
+ \begin{cases}
+ \dist(o,x),&x\in P,\\
+ \rho,&x\notin P.
+ \end{cases}
+$$
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Then
+$$\eta_\#(dx)=\mu_{L,\rho},
+ \qquad
+ K(x,y)\le\min\{\eta(x),\eta(y)\}.
+$$
+% [heat_content_v3.pdf]
+Integration gives the torsion bound:
+$$T
+ \le\iint\min\{s,t\}\,\dmu{L,\rho}(s)
+                         \,\dmu{L,\rho}(t)
+ =\Ttm(L,\rho).
+$$
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+The dominating kernel defines an operator
+unitarily equivalent on its range to
+$A_{L,\rho}^{-1}$, so positivity gives
+$\lambda_1^{-1}\le\Lambda(L,\rho)^{-1}$.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+ 
+If $\rho<L$, the kernel inequality is strict
+on a positive-measure product set outside
+$P$, giving strictness for torsion.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Equality of the operator norms would force
+a nonnegative top eigenfunction of the
+tree inverse to be a top eigenfunction of
+the dominating operator.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+It would therefore be positive almost
+everywhere, contradicting strict kernel
+inequality on that product set.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+ 
+
+For sharpness use brooms with stem length
+$a_n=\rho-b_n$ and $n$ bristles of length
+$b_n=(L-\rho)/(n-1)$.
+% [heat_content_v3.pdf]
+Their length and inradius are $L,\rho$, and
+their torsion and first eigenvalue converge
+to the terminal-mass values
+\cite{QFK}.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+\end{proof}
+
+\subsection{Quantitative deficit and decay}
+
+ 
+\begin{theo}\label{thm:quantitative}
+Let
+$$\Adef=1-\rho/L,\qquad
+ d_{\pGH}
+ =
+ d_{\pGH}\bigl((\widehat{\Graph},o),([0,L],0)\bigr).
+$$
+Then
+\begin{equation}\label{eq:q-deficit}
+ \int_0^\infty
+ \bigl(\QDN L(t)-Q_{\Graph}(t)\bigr)\dd t
+ \ge\frac{(L-\rho)^3}{3}
+ \ge\frac{d_{\pGH}^3}{3}.
+\end{equation}
+% [heat_content_v3.pdf]
+The coefficient $1/3$ and cubic exponent are
+optimal in the inradius inequality.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+The cubic exponent is also optimal in the
+pointed-distance formulation, but optimality
+of its displayed coefficient is not claimed.
+
+Moreover,
+$$L^2\lambda_1
+ \ge\frac{\pi^2}{4}+C_*\Adef^3,
+ \qquad
+ \frac{Q_{\Graph}(t)}{\QDN L(t)}
+ \le\frac{\pi^2}{8}
+       \e^{-C_*\Adef^3t/L^2}.
+$$
+% [heat_content_v3.pdf]
+Here $C_*$ is the optimal constant
+characterized in \cite[Theorem 7.5]{QFK}.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Its reported value $C_*\approx3.8263$ is
+numerical, not a certified enclosure.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+\end{theo}
+
+\begin{proof}
+The integrated deficit equals $L^3/3-T$.
+% [heat_content_v3.pdf]
+Apply \autoref{prop:inradius} and
+the estimate $d_{\pGH}\le L-\rho$.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+For the latter, attach a segment of length
+$L-\rho$ at the far endpoint of a root
+geodesic of length $\rho$; all remaining
+graph points lie within $L-\rho$ of that
+geodesic.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+Concentrating brooms prove sharpness of
+the inradius coefficient.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+For the exponent use
+$B(1-\varepsilon,\varepsilon/2,2)$, for which
+$$L=1,\quad L-\rho=\varepsilon/2,\quad
+ \frac13-T=\frac{\varepsilon^3}{4}.
+$$
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Since
+$$\frac{L-\rho}{2}\le d_{\pGH}\le L-\rho,
+$$
+this family also rules out a smaller
+pointed-distance exponent with a positive
+universal coefficient.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+The spectral estimate is the cubic
+inequality of \cite{QFK}.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Combine it with \eqref{eq:spectral-Q} and
+the first term of \eqref{eq:DN} to obtain
+the ratio estimate.
+% [heat_content_v3.pdf]
+\end{proof}
+
+\begin{rem}[Pointed-distance sharpness]
+At fixed $L,\rho$, the concentrating brooms
+converge as rooted metric spaces to
+$([0,\rho],0)$.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+For the pointed-distance convention
+$$d_{\pGH}((X,o),(Y,p))
+ =
+ \inf\max\{d_H(X,Y),d(o,p)\},
+$$
+one has
+$$d_{\pGH}\bigl(([0,\rho],0),([0,L],0)\bigr)
+ =\frac{L-\rho}{2}.
+$$
+The rooted-radius difference proves the
+lower bound, and centering the shorter
+interval inside the longer proves the
+upper bound.
+Thus the ratio of the integrated deficit
+to $d_{\pGH}^3$ tends to $8/3$ along these
+brooms.
+They do not prove optimality of the
+coefficient $1/3$ in the second inequality
+of \eqref{eq:q-deficit}.
+\end{rem}
+
+\begin{cor}[Resistance-radius refinement]
+\label{cor:resistance}
+On the quotient define
+$$\rhores
+ =
+ \max_x K_{\widehat{\Graph}}(x,x),
+ \qquad
+ \ares=1-\rhores/L,
+$$
+using the Green kernel of the standard
+positive Dirichlet Laplacian.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Then $\rhores\le\rho$ and
+$$\int_0^\infty
+ \bigl(\QDN L(t)-Q_{\Graph}(t)\bigr)\dd t
+ \ge\frac{(L-\rhores)^3}{3},
+$$
+$$L^2\lambda_1
+ \ge\frac{\pi^2}{4}+C_*\ares^3,
+ \qquad
+ \frac{Q_{\Graph}(t)}{\QDN L(t)}
+ \le\frac{\pi^2}{8}\e^{-C_*\ares^3t/L^2}.
+$$
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+\end{cor}
+
+\begin{proof}
+The resistance-radius comparison gives
+$$T\le\Ttm(L,\rhores),
+ \qquad
+ \lambda_1\ge\Lambda(L,\rhores)
+$$
+\cite[Proposition 13.12]{QFK}.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Apply the terminal-mass cubic estimate and
+repeat the preceding proof.
+\end{proof}
+
+\begin{rem}
+\autoref{cor:resistance} is an inherited
+elliptic consequence, not a timewise
+comparison with terminal-mass heat content.
+\end{rem}
+ 
+
+\subsection{Why inverse-kernel domination does not suffice}
+
+The zero-parameter Green-kernel domination
+used above need not persist for shifted
+resolvents.
+% [heat_content_v3.pdf]
+On a broom with bristles of length $b$,
+the diagonal kernel of $(\Delta+\mu)^{-1}$
+at a bristle tip is at least
+$$\frac{\tanh(\sqrt\mu\,b)}{\sqrt\mu},
+$$
+by imposing a Dirichlet condition at the
+junction and comparing with the resulting
+DN bristle.
+% [heat_content_v3.pdf]
+The terminal-mass model kernel at its atom
+is at most
+$$\frac1{\mu(L-\rho)}.
+$$
+% [heat_content_v3.pdf]
+For $L>\rho$, the latter is smaller for
+large $\mu$.
+% [heat_content_v3.pdf]
+Thus this particular shifted-kernel
+domination cannot be iterated into the
+desired heat comparison.
+% [heat_content_v3.pdf]
+
+\section{Volume-dependent profiles and their limits}
+\label{sec:profiles}
+
+\subsection{A connectivity profile}
+
+Combinatorial $k$-edge-connectivity refers
+to a fixed connected multigraph presentation
+with at least two vertices that remains
+connected after fewer than $k$ whole edges
+are deleted.
+% [heat_content_v3.pdf]
+
+\begin{prop}\label{prop:connectivity-profile}
+Let $\mVD=\{v_D\}$ and assume a combinatorially
+$k$-edge-connected presentation, $k\ge2$.
+% [heat_content_v3.pdf]
+Order the edge lengths
+$\ell_1\ge\ell_2\ge\cdots$, let
+$S_j=\sum_{i\le j}\ell_i$, and put
+$$j(s)=\min\{j:s\le S_j\},
+ \qquad
+ n(s)=\min\{k,2j(s)\}.
+$$
+% [heat_content_v3.pdf]
+Then $(\Graph,\mVD)$ is $n$-admissible.
+% [heat_content_v3.pdf]
+\end{prop}
+
+\begin{proof}
+At a regular level let $N=N_v(a)$ and
+$s=|\{v>a\}|$.
+% [heat_content_v3.pdf]
+If $N<k$, delete all edges containing level
+points; fewer than $k$ edges are deleted,
+so every vertex remains connected to $v_D$
+by edges without level points.
+% [heat_content_v3.pdf]
+All vertices therefore lie below $a$.
+% [heat_content_v3.pdf]
+The superlevel set consists of $m$ intervals
+strictly inside edges, each with two
+boundary crossings, so $N=2m$ and
+$s\le S_m$.
+% [heat_content_v3.pdf]
+If also $N<2j(s)$, then $m<j(s)$ and
+$$s\le S_m\le S_{j(s)-1}<s,
+$$
+a contradiction.
+% [heat_content_v3.pdf]
+\end{proof}
+
+Below $b=\ell_1$ this profile equals two
+and is pointwise optimal by
+\autoref{prop:max-two}.
+% [heat_content_v3.pdf]
+No optimality is asserted above $b$.
+% [heat_content_v3.pdf]
+Subdivision changes combinatorial
+connectivity, so the profile depends on
+the presentation.
+% [heat_content_v3.pdf]
+For $k=3$ it gives a two-edge pumpkin
+followed by a three-edge pumpkin; the
+model's Dirichlet root has degree three,
+so its heat content is strictly below
+$\QDD L$.
+% [heat_content_v3.pdf]
+
+\begin{exa}[A profile not determined by connectivity]
+For a star with $N$ equal arms of length
+$b=L/N$, Dirichlet centre, and Neumann
+leaves, the profile
+$$n(s)=\lceil s/b\rceil
+$$
+is admissible.
+% [heat_content_v3.pdf]
+Indeed, each superlevel component lies
+in one arm, has length less than $b$,
+and contributes a distinct level crossing.
+% [heat_content_v3.pdf]
+The exact heat content is
+$N\QDN b(t)$, which tends to zero as
+$N\to\infty$ at fixed $L,t>0$.
+% [heat_content_v3.pdf]
+\end{exa}
+
+ 
+\subsection{High connectivity does not improve the Dirichlet-Dirichlet
+length-only bound}
+
+Connectivity at least two improves the
+unrestricted bound with mixed Dirichlet--Neumann conditions to the bound with Dirichlet-only conditions.
+% [heat_content_v3.pdf]
+The next family shows that increasing
+combinatorial connectivity further cannot
+improve the latter using length alone.
+% [heat_content_v3.pdf]
+ 
+
+Fix $k\ge3$ and let $P_\varepsilon$ have
+one edge of length
+$a_\varepsilon=L-(k-1)\varepsilon$ and
+$k-1$ parallel edges of length $\varepsilon$,
+with one Dirichlet endpoint.
+% [heat_content_v3.pdf]
+Adding a Dirichlet condition at the other
+endpoint decouples the edges and yields
+$$\QDD{a_\varepsilon}(t)
+ +(k-1)\QDD\varepsilon(t)
+ \le Q_{P_\varepsilon}(t)
+ \le\QDD L(t).
+$$
+% [heat_content_v3.pdf]
+
+ 
+The convergence
+$$Q_{P_\varepsilon}(t)\longrightarrow\QDD L(t)
+$$
+is uniform on every compact positive-time
+interval.
+% [heat_content_v3.pdf]
+Indeed,
+$$0\le\QDD L-Q_{P_\varepsilon}
+ \le\QDD L-\QDD{a_\varepsilon},
+$$
+and the interval formula is uniformly
+continuous in length and time near any
+such compact set.
+ 
+
+Since $\QDN L(k^2t)<\QDD L(t)$ for $k>2$,
+we obtain the following.
+% [heat_content_v3.pdf]
+
+\begin{prop}
+For every $k\ge3$ and compact
+$J\subset(0,\infty)$, sufficiently small
+$\varepsilon$ gives
+$$Q_{P_\varepsilon}(t)>\QDN L(k^2t)
+ \qquad(t\in J).
+$$
+% [heat_content_v3.pdf]
+ {Thus the sharp length-only bound on the interval with two Dirichlet boundary conditions
+cannot be improved by arbitrarily high
+combinatorial edge-connectivity alone.}
+% [heat_content_v3.pdf]
+\end{prop}
+
+For fixed $t>0$, the deficit relative to
+$\QDD L$ is positive and $O(\varepsilon)$.
+% [heat_content_v3.pdf]
+A geometric stability statement must
+therefore use a distance that degenerates
+along this family.
+% [heat_content_v3.pdf]
+
+\subsection{Repulsive perturbations}
+
+Let $q\in L^1(\Graph)$, $q\ge0$, and
+$\alpha_v\ge0$ outside $\mVD$, and add
+$$\int_{\Graph}qfg\dd x
+ +\sum_{v\notin\mVD}\alpha_vf(v)g(v)
+$$
+to the form on the same domain.
+% [heat_content_v3.pdf]
+Denote the positive operator by
+$\Delta_{\Graph;\mVD}^{\alpha,q}$.
+% [heat_content_v3.pdf]
+
+\begin{cor}
+For every $t>0$,
+$$0\le Q_{\Graph}^{\alpha,q}(t)
+ \le Q_{\Graph}(t),
+ \qquad
+ \Trace_{\Graph}^{\alpha,q}(t)\le\Trace_{\Graph}(t),
+$$
+as well as, for all eigenvalues and for the torsional rigidity,
+\[
+\lambda^{\alpha,q}_n\ge \lambda_n,
+ \qquad
+ T^{\alpha,q}\le T.
+\]
+% [heat_content_v3.pdf]
+The preceding heat-content bounds and the
+balanced and universal trace bounds
+therefore persist.
+% [heat_content_v3.pdf]
+ {The resistance-radius consequences
+also persist, with the radius of the
+unperturbed nonmagnetic graph.}
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+For a real magnetic potential $a$,
+$$\left|\langle\one,\e^{-t\Delta_{\Graph;\mVD}^{a}}\one\rangle\right|
+ \le Q_{\Graph}(t),
+ \qquad
+ \lambda_1^a\ge\lambda_1.
+$$
+% [heat_content_v3.pdf]
+\end{cor}
+
+\begin{proof}
+Positive semigroup domination follows from
+the form domination criterion.
+% [heat_content_v3.pdf]
+Min--max gives the eigenvalue and trace
+inequalities, and integration gives torsion.
+% [heat_content_v3.pdf]
+The magnetic statements follow from
+diamagnetic domination
+\cite{Ouhabaz}.
+% [heat_content_v3.pdf]
+\end{proof}
+
+Attractive couplings can violate even the
+mixed-interval ground-state bound, so an
+all-times heat-content comparison with the
+mixed interval is not available in that
+class.
+% [heat_content_v3.pdf]
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+
+\section{Terminal-mass heat-content comparison}
+\label{sec:terminal-mass-partial}
+
+Consider, for any $0<r\le L$,  the terminal-mass measure
+
+$$
+\dd \mu_{L,r}
+  =
+ \dd x|_{[0,r]}+(L-r)\delta_r
+$$
+
+and the positive operator $A_{L,r}$ associated with
+
+$$
+\mathcal E(f,g)=\int_0^r f'(x)g'(x)\,dx,
+  \qquad
+  f,g\in H^1(0,r),\quad f(0)=g(0)=0,
+$$
+
+in $L^2([0,r],\dd \mu_{L,r})$, with the value at the atom
+identified with the trace at $r$.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+We abbreviate its heat content by
+
+$$
+q_{L,r}(t)
+  :=
+  Q_{\mathrm{tm}}(L,r;t)
+  =
+  \left\langle
+    \mathbf1,e^{-tA_{L,r}}\mathbf1
+  \right\rangle_{L^2(\mu_{L,r})}.
+$$
+
+% [heat_content_v3.pdf]
+At $r=L$ this is the heat content of the mixed
+interval of length $L$.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+\begin{conj}[Heat content and inradius]
+\label{conj:terminal-mass}
+Let $\Graph$ be a finite connected metric graph of
+length $L$, with nonempty Dirichlet set $V_D$, and put
+
+$$
+\rho=\operatorname{inr}(\Graph;\mVD).
+$$
+
+Then
+
+$$
+Q_{\Graph}(t)\le q_{L,\rho}(t)
+  \qquad(t>0).
+$$
+
+% [heat_content_v3.pdf]
+\end{conj}
+
+We prove below a scalar-resolvent comparison for every
+graph, a timewise comparison for a radial class, and
+a sufficient condition expressed through admissible
+multiplicity profiles.
+The latter gives, in particular, the conjecture for
+every bridge-separating graph with $\rho\ge L/4$.
+The terminal-mass comparator is also shown to be a
+sharp pointwise envelope within the radial class.
+
+The distinction between the scalar-resolvent and
+timewise statements is essential: an inequality of
+scalar Laplace transforms does not by itself imply
+an inequality at each time.
+The timewise results below are obtained by identifying
+nonnegative inverse Laplace transforms explicitly.
+
+\subsection{The terminal-mass model and a convolution identity}
+
+For a heat content $Q$, write
+
+$$
+\widehat Q(s)=\int_0^\infty e^{-st}Q(t)\,dt,
+  \qquad s>0.
+$$
+
+
+\begin{prop}[Transform and monotonicity of the model]
+\label{prop:tm-model-monotonicity}
+Let $M=L-r$, $s>0$, and $k=\sqrt s$.
+Then
+\begin{equation}\label{eq:tm-transform}
+  \widehat q_{L,r}(s)
+  =
+  \frac Ls
+  -
+  \frac1{sk}
+  \frac{\sinh(kr)+kM\cosh(kr)}
+       {\cosh(kr)+kM\sinh(kr)}.
+\end{equation}
+
+Let $h_{L,r}$ denote the absorption-time density
+for the terminal-mass problem started at its
+non-Dirichlet endpoint.
+Its Laplace transform is
+\begin{equation}\label{eq:tm-endpoint-transform}
+  Z_{L,r}(s)
+  =
+  \frac1{\cosh(kr)+k(L-r)\sinh(kr)}.
+\end{equation}
+For $0<r_1<r_2\le L$,
+\begin{equation}\label{eq:tm-model-convolution}
+  q_{L,r_2}(t)-q_{L,r_1}(t)
+  =
+  \int_{r_1}^{r_2}
+    (L-r)^2
+    (h_{L,r}*h_{L,r})(t)\,dr
+  >0
+  \qquad(t>0).
+\end{equation}
+Consequently
+
+$$
+q_{L,r}(t)\le Q_L^{DN}(t),
+$$
+
+with equality if and only if $r=L$.
+\end{prop}
+
+\begin{proof}
+Put
+
+$$
+u=(A_{L,r}+s)^{-1}\mathbf1,
+  \qquad
+  Z(x)=1-su(x).
+$$
+
+On $(0,r)$ one has $Z''=sZ$ and $Z(0)=1$.
+For $M>0$, the resolvent boundary condition gives
+
+$$
+Z'(r)+sMZ(r)=0;
+$$
+
+for $M=0$ this is the usual Neumann condition.
+Solving the equation yields
+
+$$
+Z(x)
+  =
+  \frac{
+    \cosh(k(r-x))+kM\sinh(k(r-x))
+  }{
+    \cosh(kr)+kM\sinh(kr)
+  }.
+$$
+
+In particular, $Z(r)$ is
+\eqref{eq:tm-endpoint-transform}.
+
+Integrating $Z''=sZ$ and using the terminal
+condition gives
+
+$$
+\int_{[0,r]}Z(x)\,
+       {\mbox{d}\!}\mu_{L,r}(x)
+  =
+  -\frac{Z'(0)}s.
+$$
+
+Since $u=(1-Z)/s$, this proves
+\eqref{eq:tm-transform}.
+
+For completeness, the absorption law can be
+defined directly from the survival profile
+
+$$
+v(t,x)=e^{-tA_{L,r}}\mathbf1(x).
+$$
+
+Sub-Markovianity makes $v(t,r)$ nonincreasing in
+$t$, with limits one and zero at zero and infinity,
+respectively.
+Positive-time regularity therefore gives the
+density
+
+$$
+h_{L,r}(t)=-\partial_tv(t,r).
+$$
+
+It is strictly positive for $t>0$, by positivity
+improvement; at $r=L$, positivity at the Neumann
+endpoint also follows by reflection.
+Integration by parts in time gives
+$$
+\int_0^\infty e^{-st}h_{L,r}(t)\,dt
+  =
+  1-s(A_{L,r}+s)^{-1}\mathbf1(r)
+  =
+  Z_{L,r}(s).
+$$
+
+Differentiate \eqref{eq:tm-transform} with respect
+to $r$, keeping $L$ fixed, so that $M'= -1$.
+A cancellation gives
+\begin{equation}\label{eq:tm-transform-derivative}
+  \partial_r\widehat q_{L,r}(s)
+  =
+  \frac{(L-r)^2}
+  {\bigl(\cosh(kr)+k(L-r)\sinh(kr)\bigr)^2}
+  =
+  (L-r)^2Z_{L,r}(s)^2.
+\end{equation}
+Integrating this identity from $r_1$ to $r_2$
+and using Tonelli's theorem identifies its
+inverse Laplace transform as the right-hand
+side of \eqref{eq:tm-model-convolution}.
+
+We record why this identification holds at every
+positive time, rather than only almost everywhere.
+Positive-time spectral smoothing and the trace
+inequality
+$$
+|f(r)|\le \sqrt r\,\|f'\|_{L^2(0,r)}
+  \qquad(f(0)=0)
+$$
+give
+$$
+h_{L,r}(t)
+  \le C\sqrt{rL}\,t^{-3/2}.
+$$
+Since each $h_{L,r}$ has total integral one,
+splitting its convolution at $t/2$ gives a
+locally uniform bound for
+$(h_{L,r}*h_{L,r})(t)$ on positive-time
+intervals.
+The convolutions are continuous there, and
+dominated convergence gives continuity after
+integration in $r$.
+Uniqueness of Laplace transforms therefore
+proves the identity for every $t>0$.
+Strict positivity follows because the integration
+interval has positive length and $h_{L,r}>0$.
+\end{proof}
+
+\begin{cor}[A time-resolved model deficit]
+\label{cor:tm-model-deficit}
+For $0<r\le L$,
+$$
+Q_L^{DN}(t)-q_{L,r}(t)
+  =
+  \int_r^L
+    (L-a)^2
+    (h_{L,a}*h_{L,a})(t)\,da.
+$$
+In particular,
+$$
+\int_0^\infty
+    \bigl(Q_L^{DN}(t)-q_{L,r}(t)\bigr)\,dt
+  =
+  \frac{(L-r)^3}{3}.
+$$
+\end{cor}
+
+\begin{proof}
+Take $r_1=r$ and $r_2=L$ in
+\autoref{prop:tm-model-monotonicity}.
+Each absorption density has total mass one,
+so integration in time and Tonelli's theorem give
+
+$$
+\int_r^L(L-a)^2\,da=\frac{(L-r)^3}{3}.
+$$
+
+\end{proof}
+
+\subsection{Scalar resolvents and temporal moments on arbitrary graphs}
+
+\begin{theo}[Scalar-resolvent comparison]
+\label{thm:tm-scalar-resolvent}
+For every finite connected graph pair
+$(\Graph;\mVD)$ of length $L$ and inradius $\rho$,
+
+$$
+\left\langle
+    \mathbf1,(\Delta_{\Graph}+s)^{-1}\mathbf1
+  \right\rangle
+  \le
+  \left\langle
+    \mathbf1,(A_{L,\rho}+s)^{-1}\mathbf1
+  \right\rangle_{L^2(\mu_{L,\rho})}
+  \qquad(s\ge0).
+$$
+
+Equivalently,
+
+$$
+\int_0^\infty e^{-st}Q_{\Graph}(t)\,dt
+  \le
+  \int_0^\infty e^{-st}q_{L,\rho}(t)\,dt
+  \qquad(s\ge0).
+$$
+
+\end{theo}
+
+\begin{proof}
+Pass to the Dirichlet quotient and denote its
+root by $o$.
+This preserves the operator, length, and inradius.
+% [heat_content_v3.pdf]
+Fix $s\ge0$ and put
+
+$$
+v=(\Delta_{\Graph}+s)^{-1}\mathbf1.
+$$
+
+The variational characterization is
+
+$$
+\widehat Q_{\Graph}(s)
+  =
+  \max_w
+  \left\{
+    \int_{\Graph}(2w-sw^2)\,dx
+    -
+    \int_{\Graph}|w'|^2\,dx
+  \right\},
+$$
+
+where $w$ ranges over the Dirichlet form domain,
+and the maximizer is $v$.
+For $s>0$, positivity and sub-Markovianity give
+$0\le v\le1/s$; for $s=0$, $v\ge0$.
+
+Choose a maximum point $x_*$ of $v$ and a shortest
+path $P$ from $o$ to $x_*$.
+Write
+
+$$
+a=|P|=\operatorname{dist}(o,x_*)\le\rho,
+  \qquad
+  C=v(x_*).
+$$
+
+The function
+
+$$
+F_s(z)=2z-sz^2
+$$
+
+is nondecreasing on $[0,1/s]$ when $s>0$,
+and $F_0(z)=2z$ is increasing.
+Therefore
+
+$$
+\int_{\Graph\setminus P}F_s(v)\,dx
+  \le(L-a)F_s(C).
+$$
+
+Discarding the nonnegative energy outside $P$
+gives
+
+$$
+\widehat Q_{\Graph}(s)
+  \le
+  \int_0^a F_s(v|_P)\,dx
+  +(L-a)F_s(v(a))
+  -
+  \int_0^a|(v|_P)'|^2\,dx.
+$$
+
+The right-hand side is the terminal-mass
+resolvent functional for length $a$ and total
+mass $L$, evaluated at an admissible function.
+Consequently
+
+$$
+\widehat Q_{\Graph}(s)
+  \le\widehat q_{L,a}(s)
+  \le\widehat q_{L,\rho}(s),
+$$
+
+where the last inequality follows from
+\autoref{prop:tm-model-monotonicity}.
+\end{proof}
+
+\begin{prop}[Comparison of temporal moments]
+\label{prop:tm-moments}
+For every integer $m\ge0$,
+
+$$
+\int_0^\infty t^mQ_{\Graph}(t)\,dt
+  \le
+  \int_0^\infty t^mq_{L,\rho}(t)\,dt.
+$$
+
+\end{prop}
+
+\begin{proof}
+Again work on the rooted Dirichlet quotient.
+Let $K(x,y)$ be its Green kernel.
+The maximum principle and symmetry give
+
+$$
+0\le K(x,y)\le\min\{K(x,x),K(y,y)\}.
+$$
+
+Moreover, the pathwise Cauchy--Schwarz inequality,
+or equivalently the effective-resistance bound,
+gives
+
+$$
+K(x,x)\le\operatorname{dist}(o,x).
+$$
+
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Hence
+
+$$
+K(x,y)
+  \le
+  \min\{\operatorname{dist}(o,x),
+        \operatorname{dist}(o,y)\}.
+$$
+
+
+Choose a root-to-farthest-point geodesic $P$ of
+length $\rho$ and define
+
+$$
+\eta(x)=
+  \begin{cases}
+    \operatorname{dist}(o,x),&x\in P,\\
+    \rho,&x\notin P.
+  \end{cases}
+$$
+
+Then
+
+$$
+\eta_\#(dx)=\mu_{L,\rho},
+  \qquad
+  K(x,y)\le\min\{\eta(x),\eta(y)\}.
+$$
+
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+Let $R=\Delta_{\Graph}^{-1}$ and let $S$ be the
+integral operator with kernel
+$\min\{\eta(x),\eta(y)\}$ on $L^2(\Graph)$.
+Thus $0\le R\le S$ in the order of
+positivity-preserving operators.
+This is not an assertion of quadratic-form order.
+Positivity and induction imply
+
+$$
+R^j\mathbf1\le S^j\mathbf1
+  \qquad(j\ge1).
+$$
+
+
+The pullback
+
+$$
+U:L^2(\mu_{L,\rho})\longrightarrow L^2(\Graph),
+  \qquad Uf=f\circ\eta,
+$$
+
+is an isometry with $U\mathbf1=\mathbf1$, and
+
+$$
+S=UA_{L,\rho}^{-1}U^*.
+$$
+
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Therefore
+
+$$
+\langle\mathbf1,R^j\mathbf1\rangle
+  \le
+  \langle\mathbf1,S^j\mathbf1\rangle
+  =
+  \left\langle
+    \mathbf1,A_{L,\rho}^{-j}\mathbf1
+  \right\rangle_{L^2(\mu_{L,\rho})}.
+$$
+
+Finally, the spectral theorem gives
+
+$$
+\int_0^\infty t^mQ_{\Graph}(t)\,dt
+  =
+  m!\left\langle
+    \mathbf1,\Delta_{\Graph}^{-(m+1)}\mathbf1
+  \right\rangle,
+$$
+
+and the analogous identity for the model.
+\end{proof}
+
+\begin{rem}[What these comparisons do not prove]
+Neither \autoref{thm:tm-scalar-resolvent} nor
+\autoref{prop:tm-moments} implies
+\autoref{conj:terminal-mass} by itself.
+In particular, the scalar resolvent comparison
+does not provide the arbitrary-forcing concentration
+inequality needed to iterate resolvents as in
+Schubr's argument.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+
+There is also no contradiction with the failure of
+pointwise shifted Green-kernel domination discussed
+earlier: a comparison of one scalar resolvent
+functional is strictly weaker than pointwise
+domination of its kernel.
+% [heat_content_v3.pdf]
+\end{rem}
+
+\subsection{Moving one-dimensional speed mass to the endpoint}
+
+The next lemma is a timewise statement.
+Only the following elementary class of weighted
+intervals is needed for the graph applications.
+
+\begin{lemma}[Concentration of additional speed mass]
+\label{lem:tm-speed-mass}
+Let $b>0$ and
+
+$$
+d\mu=w(x)\,dx+\mathfrak m\,\delta_b,
+$$
+
+where $w\ge1$ is bounded and piecewise constant,
+$\mathfrak m\ge0$, and
+
+$$
+\mu([0,b])=L.
+$$
+
+Let $A_\mu$ be the positive form operator in
+$L^2(\mu)$ associated with
+
+$$
+\mathcal E(f,g)=\int_0^b f'g'\,dx,
+  \qquad
+  f,g\in H^1(0,b),\quad f(0)=g(0)=0,
+$$
+
+with trace coupling at the terminal atom.
+Then
+
+$$
+\left\langle
+    \mathbf1,e^{-tA_\mu}\mathbf1
+  \right\rangle_{L^2(\mu)}
+  \le q_{L,b}(t)
+  \qquad(t>0).
+$$
+
+Thus moving all speed mass in excess of Lebesgue
+measure to the non-Dirichlet endpoint increases
+heat content.
+\end{lemma}
+
+\begin{proof}
+Put
+
+$$
+d\nu=(w-1)\,dx+\mathfrak m\,\delta_b,
+  \qquad
+  V=\nu([0,b])=L-b,
+$$
+
+and interpolate by
+
+$$
+d\mu_\theta
+  =
+ \dd x+(1-\theta)d\nu+\theta V\delta_b,
+  \qquad 0\le\theta\le1.
+$$
+
+Let $A_\theta$ be the corresponding positive
+operator, and write
+
+$$
+\widehat Q_\theta(s)
+  =
+  \left\langle
+    \mathbf1,(A_\theta+s)^{-1}\mathbf1
+  \right\rangle_{L^2(\mu_\theta)}.
+$$
+
+Fix $s>0$ and put
+
+$$
+u_\theta=(A_\theta+s)^{-1}\mathbf1,
+  \qquad
+  Z_\theta(s,x)=1-su_\theta(x).
+$$
+
+
+The weak equation is posed on the fixed space
+
+$$
+\mathcal H
+  =
+  \{f\in H^1(0,b):f(0)=0\}.
+$$
+
+Its coefficients and right-hand side depend
+affinely on $\theta$, and its bilinear form is
+uniformly coercive there.
+Differentiation in $\theta$ is therefore
+justified by the weak equation.
+With
+
+$$
+d\dot\mu=V\delta_b-d\nu,
+$$
+
+symmetry of the resolvent form gives
+
+$$
+\partial_\theta\widehat Q_\theta(s)
+  =
+  \int_{[0,b]}
+       (2u_\theta-su_\theta^2)\,d\dot\mu.
+$$
+
+Since $\dot\mu([0,b])=0$ and
+$2u_\theta-su_\theta^2=(1-Z_\theta^2)/s$,
+\begin{equation}\label{eq:tm-mass-variation}
+  \partial_\theta\widehat Q_\theta(s)
+  =
+  \frac1s\int_{[0,b]}
+    \bigl(
+      Z_\theta(s,x)^2-Z_\theta(s,b)^2
+    \bigr)\,d\nu(x).
+\end{equation}
+
+We now show that the right-hand side has a
+nonnegative inverse Laplace transform.
+For $x\in(0,b]$, let $\tau_{\theta,x}$ be the
+absorption-time law defined by
+
+$$
+\mathbb P(\tau_{\theta,x}>t)
+  =
+  e^{-tA_\theta}\mathbf1(x).
+$$
+
+These are probability laws: the survival profiles
+decrease from one to zero, and are continuous
+for positive times.
+Their Laplace transforms are $Z_\theta(s,x)$.
+
+For $0<x<b$, consider also the same weighted
+interval restricted to $[x,b]$, with Dirichlet
+condition at $x$ and the original terminal
+condition at $b$.
+Let $H_{\theta,b\to x}$ have its absorption-time
+law when started at $b$.
+The absorption transform solves
+
+$$
+Z''=s w_\theta Z
+$$
+
+on the intervals of constancy of $w_\theta$,
+with continuity of $Z,Z'$ at the interfaces
+and the appropriate terminal condition.
+Consequently, dividing the full-interval
+solution by $Z_\theta(s,x)$ and using uniqueness
+of this boundary-value problem gives
+
+$$
+Z_\theta(s,b)
+  =
+  \mathbb E[e^{-sH_{\theta,b\to x}}]\,
+  Z_\theta(s,x).
+$$
+
+Uniqueness of Laplace transforms therefore yields
+
+$$
+\tau_{\theta,b}
+  \overset{d}=
+  H_{\theta,b\to x}+\tau_{\theta,x},
+$$
+
+where the variables on the right can be taken
+independent.
+In particular,
+
+$$
+\tau_{\theta,b}\ge_{\mathrm{st}}\tau_{\theta,x}.
+$$
+
+
+Let $S_{\theta,x}$ be the sum of two independent
+copies of $\tau_{\theta,x}$.
+The same stochastic ordering holds for these sums.
+The elementary tail-transform identity gives
+
+$$
+\int_0^\infty e^{-st}
+  \left[
+    \mathbb P(S_{\theta,b}>t)
+    -
+    \mathbb P(S_{\theta,x}>t)
+  \right]dt
+  =
+  \frac{
+    Z_\theta(s,x)^2-Z_\theta(s,b)^2
+  }s.
+$$
+
+Its time-domain integrand is nonnegative.
+For $x=b$ it is zero, so the possible atom of
+$\nu$ at $b$ causes no difficulty.
+
+Integrating \eqref{eq:tm-mass-variation} in
+$\theta$ and using Tonelli and uniqueness of
+Laplace transforms gives
+\begin{align*}
+  Q_{\mu_1}(t)-Q_{\mu_0}(t)
+  &=
+  \int_0^1\int_{[0,b]}
+  \left[
+    \mathbb P(S_{\theta,b}>t)
+    -
+    \mathbb P(S_{\theta,x}>t)
+  \right]d\nu(x)\,d\theta\\
+  &\ge0.
+\end{align*}
+The identity initially holds almost everywhere.
+The absorption distributions have continuous
+distribution functions at positive times, and
+the integrand is bounded by one.
+Dominated convergence therefore makes the
+right-hand side continuous for $t>0$, so the
+identity holds at every such time.
+Finally, $\mu_0=\mu$ and
+
+$$
+d\mu_1=dx+(L-b)\delta_b,
+$$
+
+which proves the lemma.
+\end{proof}
+
+\subsection{Radial graphs and a multiplicity-profile criterion}
+
+We call a graph pair radial for the purposes of
+the next theorem if its heat evolution from
+$\mathbf1$ reduces to the form
+
+$$
+\mathcal E_{\mathrm{rad}}(f,g)
+  =
+  \int_0^\rho m(r)f'(r)g'(r)\,dr
+$$
+
+in
+
+$$
+L^2((0,\rho),m(r)\,dr),
+$$
+
+with Dirichlet condition at $0$ and the natural
+condition at $\rho$, where $m\ge1$ is piecewise
+constant and
+
+$$
+\int_0^\rho m(r)\,dr=L.
+$$
+
+Here the radial coordinate is root distance and
+$\rho$ is the inradius of the graph pair.
+
+This includes the pumpkin chains constructed
+above, brooms with equal bristles, and
+spherically symmetric rooted metric trees.
+For these examples, averaging over the
+level-preserving symmetries commutes with the
+form and fixes $\mathbf1$, and the restricted
+form is exactly the displayed radial form.
+% [heat_content_v3.pdf]
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+\begin{theo}[Timewise comparison for radial graphs]
+\label{thm:tm-radial}
+For a radial graph pair as above, put
+$$
+\sigma=\int_0^\rho\frac{dr}{m(r)}.
+$$
+Then
+$$
+Q_{\Graph}(t)
+  \le q_{L,\sigma}(t)
+  \le q_{L,\rho}(t)
+  \qquad(t>0).
+$$
+If $\rho<L$, the second inequality is strict.
+In particular,
+\autoref{conj:terminal-mass} holds for
+every graph pair in this radial class.
+\end{theo}
+
+\begin{proof}
+Introduce the natural-scale coordinate
+$$
+x(r)=\int_0^r\frac{d\xi}{m(\xi)},
+  \qquad 0\le x\le\sigma,
+$$
+and write $g(x)=f(r(x))$.
+Then
+$$
+\int_0^\rho m(r)|f'(r)|^2\,dr
+  =
+  \int_0^\sigma|g'(x)|^2\,dx,
+$$
+while
+$$
+\int_0^\rho m(r)|f(r)|^2\,dr
+  =
+  \int_0^\sigma m(r(x))^2|g(x)|^2\,dx.
+$$
+Thus the radial problem is a weighted interval
+with speed density
+$$
+w(x)=m(r(x))^2\ge1
+$$
+and total mass $L$.
+\autoref{lem:tm-speed-mass} gives
+$$
+Q_{\Graph}(t)\le q_{L,\sigma}(t).
+$$
+Since $\sigma\le\rho$, model monotonicity proves
+the second inequality.
+
+If $L>\rho$, the identity
+$\int_0^\rho m(r)\,dr=L$ and the bound $m\ge1$
+show that $m>1$ on a set of positive measure.
+Hence $\sigma<\rho$, and strictness follows
+from \autoref{prop:tm-model-monotonicity}.
+\end{proof}
+
+\begin{cor}[Criterion through an admissible profile]
+\label{cor:tm-profile-criterion}
+Suppose that $(\Graph;\mVD)$ is $n$-admissible and put
+
+$$
+\sigma_n=\int_0^L\frac{ds}{n(s)^2}.
+$$
+
+Then
+
+$$
+Q_{\Graph}(t)\le q_{L,\sigma_n}(t)
+  \qquad(t>0).
+$$
+
+Consequently, if
+
+$$
+\sigma_n\le\rho,
+$$
+
+then \autoref{conj:terminal-mass} holds
+for $(\Graph;\mVD)$.
+
+In particular, the conjecture holds whenever
+$(\Graph;\mVD)$ satisfies (DS) and
+
+$$
+\rho\ge\frac L4.
+$$
+
+For a combinatorially $3$-edge-connected
+presentation with one Dirichlet vertex and
+largest edge length $b$, it also holds whenever
+
+$$
+\rho\ge\frac b4+\frac{L-b}{9}
+       =\frac{4L+5b}{36}.
+$$
+
+\end{cor}
+
+\begin{proof}
+The profile comparison gives
+
+$$
+Q_{\Graph}(t)\le Q_{C_n}(t).
+$$
+
+% [heat_content_v3.pdf]
+The radial form of $C_n$, in the mass coordinate,
+is
+
+$$
+\int_0^L n(s)^2|z'(s)|^2\,ds,
+$$
+
+with the Dirichlet endpoint at $s=L$.
+% [heat_content_v3.pdf]
+Use the reversed natural-scale coordinate
+
+$$
+x(s)=\int_s^L\frac{dv}{n(v)^2}.
+$$
+
+Its range is $[0,\sigma_n]$.
+The energy becomes $\int_0^{\sigma_n}|g'|^2\,dx$
+and the speed density becomes
+
+$$
+w(x)=n(s(x))^2\ge1,
+$$
+
+with total mass $L$.
+\autoref{lem:tm-speed-mass} therefore gives
+
+$$
+Q_{C_n}(t)\le q_{L,\sigma_n}(t).
+$$
+
+If $\sigma_n\le\rho$, apply model monotonicity.
+
+Under (DS), the constant profile $n\equiv2$
+is admissible, giving $\sigma_n=L/4$.
+% [heat_content_v3.pdf]
+For the stated $3$-edge-connected presentation,
+the connectivity profile is $2$ on $(0,b)$
+and $3$ on $(b,L)$, giving the last expression.
+% [heat_content_v3.pdf]
+\end{proof}
+
+\begin{rem}[Natural scale is not the graph inradius]
+The quantities $\sigma$ and $\sigma_n$ are
+natural-scale lengths of the reduced
+one-dimensional problems.
+They need not equal the inradius of the graph
+or of its pumpkin-chain comparator.
+They should also not be identified, without
+a separate argument, with the resistance
+radius of the full graph.
+\end{rem}
+
+\subsection{Pointwise sharpness of the terminal-mass comparator}
+
+\begin{prop}[Concentrating brooms and the radial envelope]
+\label{prop:tm-pointwise-sharpness}
+Fix $0<\rho<L$ and put $M=L-\rho$.
+For sufficiently large integers $N$, let
+$\mathcal B_N$ be the broom with stem length
+
+$$
+a_N=\rho-\frac{M}{N-1}
+$$
+
+and $N$ equal bristles of length
+
+$$
+b_N=\frac{M}{N-1},
+$$
+
+with a Dirichlet condition at the initial
+stem endpoint and natural bristle tips.
+Then
+
+$$
+|\mathcal B_N|=L,
+  \qquad
+  \operatorname{inr}(\mathcal B_N)=\rho,
+$$
+
+and
+
+$$
+Q_{\mathcal B_N}(t)\longrightarrow q_{L,\rho}(t)
+$$
+
+locally uniformly for $t\in(0,\infty)$.
+
+Consequently, for every fixed $t>0$,
+
+$$
+\sup_{\substack{
+    (\Graph;\mVD)\ \mathrm{radial}\\
+    |\Graph|=L,\ \operatorname{inr}(\Graph;\mVD)=\rho
+  }}
+  Q_{\Graph}(t)
+  =
+  q_{L,\rho}(t).
+$$
+
+If $\rho<L$, this supremum is not attained
+within the finite radial class.
+\end{prop}
+
+\begin{proof}
+The length and inradius identities follow
+directly from
+$$
+a_N+Nb_N=L,\qquad a_N+b_N=\rho.
+$$
+This is the concentrating-broom normalization
+used for the elliptic envelopes.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+Let $s>0$ and $k=\sqrt s$.
+Solving the absorption-transform equation on
+the stem and the equal bristles gives
+\begin{equation}\label{eq:tm-broom-transform}
+  \widehat Q_{\mathcal B_N}(s)
+  =
+  \frac Ls
+  -
+  \frac1{sk}
+  \frac{
+    \tanh(ka_N)+N\tanh(kb_N)
+  }{
+    1+N\tanh(ka_N)\tanh(kb_N)
+  }.
+\end{equation}
+Indeed, if $Z_J$ is the absorption transform
+at the junction, the outward derivative
+contributed by each bristle is
+$-k\tanh(kb_N)Z_J$.
+Kirchhoff matching therefore imposes the
+effective condition
+
+$$
+Z_{\mathrm{stem}}'(a_N)
+  =
+  -Nk\tanh(kb_N)Z_J.
+$$
+
+Solving on the stem, whose initial value is
+one, and integrating $Z''=sZ$ over the graph
+gives \eqref{eq:tm-broom-transform}.
+
+Since
+$$
+a_N\longrightarrow\rho,
+  \qquad
+  N\tanh(kb_N)\longrightarrow kM,
+$$
+the right-hand side of
+\eqref{eq:tm-broom-transform} converges to
+\eqref{eq:tm-transform} with $r=\rho$.
+Thus
+
+$$
+\widehat Q_{\mathcal B_N}(s)
+  \longrightarrow\widehat q_{L,\rho}(s)
+  \qquad(s>0).
+$$
+
+
+Each $Q_{\mathcal B_N}$ is nonincreasing in
+time and takes values in $[0,L]$.
+Helly compactness gives a pointwise
+subsequential limit at its continuity points.
+Dominated convergence in the Laplace
+integral and uniqueness of Laplace
+transforms identify every such limit with
+$q_{L,\rho}$ almost everywhere.
+Since the latter is continuous, monotonicity
+in time then gives convergence at every
+$t>0$.
+Every subsequence has the same limit, so the
+whole sequence converges.
+A finite-grid argument using monotonicity
+and uniform continuity of $q_{L,\rho}$ gives
+uniform convergence on compact positive-time
+intervals.
+
+\autoref{thm:tm-radial} gives the matching
+upper bound for every radial graph.
+It also gives strictness for each such finite
+graph when $\rho<L$, proving nonattainment.
+For $\rho=L$, the mixed interval attains
+the model value.
+\end{proof}
+
+\begin{rem}
+\autoref{prop:tm-pointwise-sharpness}
+shows that, if
+\autoref{conj:terminal-mass} is true
+for all graphs, its comparator cannot be
+improved at any individual positive time.
+The sharpness is therefore timewise, not
+merely a consequence of the torsion or
+ground-state envelopes.
+\end{rem}
+
+\subsection{Endpoint-time comparisons for general graphs}
+
+\begin{prop}[Large times and a small-time criterion]
+\label{prop:tm-endpoint-times}
+Let
+
+$$
+d=\sum_{v\in V_D}\deg v.
+$$
+
+If $\rho<L$, then
+
+$$
+Q_{\Graph}(t)<q_{L,\rho}(t)
+$$
+
+for all sufficiently large $t$.
+If $d\ge2$, the same strict inequality holds
+for all sufficiently small positive $t$.
+
+More precisely,
+$$
+q_{L,\rho}(t)-Q_{\Graph}(t)
+  =
+  \frac{2(d-1)}{\sqrt\pi}\sqrt t
+  +o(\sqrt t)
+  \qquad(t\downarrow0).
+$$
+When $d=1$, this expansion alone does not
+settle the small-time comparison.
+\end{prop}
+
+\begin{proof}
+For $\rho<L$, the strict length--inradius
+comparison gives
+
+$$
+\lambda_1(\Graph;\mVD)>\Lambda(L,\rho).
+$$
+
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Let $\phi_{L,\rho}$ be an $L^2(\mu_{L,\rho})$-
+normalized positive ground state of
+$A_{L,\rho}$ and put
+
+$$
+B_{L,\rho}
+  =
+  \left|
+    \int_{[0,\rho]}
+      \phi_{L,\rho}(x)\,
+      {\mbox{d}\!}\mu_{L,\rho}(x)
+  \right|^2
+  >0.
+$$
+
+The spectral expansions give
+
+$$
+Q_{\Graph}(t)
+  \le Le^{-\lambda_1(\Graph;\mVD)t},
+  \qquad
+  q_{L,\rho}(t)
+  \ge B_{L,\rho}e^{-\Lambda(L,\rho)t}.
+$$
+
+Hence
+
+$$
+\frac{Q_{\Graph}(t)}{q_{L,\rho}(t)}
+  \le
+  \frac{L}{B_{L,\rho}}
+  e^{-(\lambda_1(\Graph;\mVD)-\Lambda(L,\rho))t}
+  \longrightarrow0.
+$$
+
+If $\rho=L$, the Dirichlet quotient is the
+rooted mixed interval and equality holds
+at every time.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+For the small-time statement, first establish
+
+$$
+q_{L,\rho}(t)
+  =
+  L-\frac2{\sqrt\pi}\sqrt t+o(\sqrt t).
+$$
+
+Let $M=L-\rho$ and let $v(t,x)$ be the
+survival profile on the ordinary DN interval
+$[0,\rho]$, with Dirichlet condition at zero.
+Let $u(t,x)$ be the terminal-mass survival
+profile.
+For $M>0$, its terminal condition is
+
+$$
+M u_t(t,\rho)+u_x(t,\rho)=0.
+$$
+
+Since $v_x(t,\rho)=0$ and $v_t\le0$, the
+function $v$ is a subsolution of this dynamic
+boundary condition.
+The parabolic comparison principle gives
+$u\ge v$, and therefore
+
+$$
+q_{L,\rho}(t)
+  \ge
+  Q_\rho^{DN}(t)+M v(t,\rho).
+$$
+
+The opposite comparison
+
+$$
+q_{L,\rho}(t)\le Q_L^{DN}(t)
+$$
+
+is \autoref{prop:tm-model-monotonicity}.
+
+For Brownian motion with generator $\frac{\dd^2}{\dd x^2}$,
+reflection at the Neumann endpoint identifies
+$1-v(t,\rho)$ with the probability of exiting
+$(-\rho,\rho)$ by time $t$, when started at zero.
+The reflection principle gives the sufficient
+bound
+
+$$
+1-v(t,\rho)
+  \le
+  4\,\mathbb P(B_t\ge\rho)
+  \le
+  4e^{-\rho^2/(4t)}.
+$$
+Using
+$$
+Q_b^{DN}(t)
+  =
+  b-\frac2{\sqrt\pi}\sqrt t+o(\sqrt t)
+$$
+in the preceding upper and lower bounds proves
+the model expansion.
+% [heat_content_v3.pdf]
+The case $M=0$ is the ordinary interval with mixed Dirichlet-Neumann conditions.
+
+Finally, the graph expansion is
+$$
+Q_{\Graph}(t)
+  =
+  L-\frac{2d}{\sqrt\pi}\sqrt t+o(\sqrt t).
+$$
+% [heat_content_v3.pdf]
+Subtracting proves the stated difference and
+its strict positivity for small times when
+$d\ge2$.
+\end{proof}
+
+\begin{rem}
+The general scalar-resolvent and moment
+comparisons do not close the gap between
+the endpoint-time results.
+The one-dimensional mass-concentration
+argument succeeds because absorption from
+a point farther from the Dirichlet endpoint
+factors through absorption from every
+intervening point.
+An arbitrary branching graph does not
+provide this total ordering of starting
+points.
+
+The results above nevertheless settle the
+conjecture on a radial class, provide
+nonradial sufficient conditions through
+admissible multiplicity profiles, and
+establish pointwise sharpness of the
+proposed comparator.
+\end{rem}
+
+\section{The heat trace}
+
+\subsection{Heat content and trace detect different modes}
+
+Eigenfunctions of zero mean do not
+contribute to heat content but do
+contribute to the heat trace.
+% [heat_content_v3.pdf]
+Rearrangement is nonlinear and does not
+preserve orthonormal families, so the
+concentration theorem does not directly
+give a trace comparison.
+
+Poisson summation gives
+$$\ThDN b(t)
+ =
+ \frac{b}{\sqrt{4\pi t}}
+ \left(1+2\sum_{j\ge1}(-1)^j \e^{-j^2b^2/t}\right)
+$$
+and
+$$\sum_{m\in\mathbb Z}
+ \e^{-(\pi m+\beta)^2t/a^2}
+ =
+ \frac{a}{\sqrt{\pi t}}
+ \left(1+2\sum_{j\ge1}
+     \cos(2j\beta)\e^{-j^2a^2/t}\right).
+$$
+
+\subsection{A pitchfork exceeding the mixed-interval trace}
+
+\begin{prop}\label{prop:pitchfork}
+Let $Y$ have a stem of length $a$ with
+Dirichlet outer endpoint and two arms of
+length $2a$ with Neumann outer endpoints.
+% [heat_content_v3.pdf]
+Then $L=5a$ and
+$$\Trace_Y(t)>\ThDN{5a}(t)
+$$
+for all sufficiently small $t>0$.
+% [heat_content_v3.pdf]
+\end{prop}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+ \draw (0,0)--(2,0)--(4,1.2);
+ \draw (2,0)--(4,-1.2);
+ \fill (0,0) circle (2pt)
+   node[left] {$v_D$};
+ \fill (2,0) circle (2pt);
+ \fill (4,1.2) circle (2pt)
+   node[right] {Neumann};
+ \fill (4,-1.2) circle (2pt)
+   node[right] {Neumann};
+ \node at (1,.25) {$a$};
+ \node at (3,1.0) {$2a$};
+ \node at (3,-1.0) {$2a$};
+\end{tikzpicture}
+\caption{ {The pitchfork with equal arms of length
+$2a$ and a stem of length $a$.}}
+% [heat_content_v3.pdf]
+\end{figure}
+
+\begin{proof}
+Exchange of the two arms splits the
+operator into symmetric and antisymmetric
+sectors.
+% [heat_content_v3.pdf]
+The antisymmetric sector vanishes on the
+stem and gives a DN interval of length
+$2a$.
+% [heat_content_v3.pdf]
+
+In the symmetric sector, set
+$\lambda=\kappa^2$, $z=\kappa a$, and use
+$$g(x)=\alpha\cos\kappa(2a-x),
+ \qquad
+ h(x)=\beta\sin\kappa(a-x),
+$$
+with coordinates measured from the centre.
+% [heat_content_v3.pdf]
+Continuity and Kirchhoff give
+$$\alpha\cos2z=\beta\sin z,
+ \qquad
+ 2\alpha\sin2z=\beta\cos z.
+$$
+% [heat_content_v3.pdf]
+The secular equation is
+$$\cos z\,(1-6\sin^2z)=0.
+$$
+% [heat_content_v3.pdf]
+Writing
+$$\alpha_0=\tfrac12\arccos(2/3),
+$$
+the trace becomes
+$$\Trace_Y(t)
+ =
+ \sum_{m\in\mathbb Z}
+ \e^{-(\pi m+\alpha_0)^2t/a^2}
+ +\ThDN a(t)+\ThDN{2a}(t).
+$$
+% [heat_content_v3.pdf]
+Poisson summation gives
+$$\Trace_Y(t)
+ =
+ \frac{5a}{\sqrt{4\pi t}}
+ +\frac{a}{3\sqrt{\pi t}}\e^{-a^2/t}
+ +O(t^{-1/2}\e^{-4a^2/t}),
+$$
+whereas
+$$\ThDN{5a}(t)
+ =
+ \frac{5a}{\sqrt{4\pi t}}
+ +O(t^{-1/2}\e^{-25a^2/t}).
+$$
+% [heat_content_v3.pdf]
+\end{proof}
+
+Schubr's pitchfork identity gives the
+integrated heat-content deficit
+$bc(b+c)$ for arms $b,c$.
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+At $b=c=2a$ this is $16a^3$.
+% [heat_content_v3.pdf]
+Directly,
+$$T(Y)=\frac{77}{3}a^3,
+ \qquad
+ \frac{(5a)^3}{3}-T(Y)=16a^3.
+$$
+% [heat_content_v3.pdf]
+Thus one graph has strictly smaller heat
+content than the mixed interval at every
+positive time but larger trace at small
+times.
+% [heat_content_v3.pdf]
+
+\subsection{Doubled paths}
+
+\begin{prop}\label{prop:doubled-trace}
+For a doubled path with paired lengths
+$\ell_1,\dots,\ell_m$, where
+$\sum_j\ell_j=L/2$,
+$$\Trace_C(t)
+ =
+ \ThDN{L/2}(t)+\sum_{j=1}^m\ThDD{\ell_j}(t)
+ \le\ThDD L(t).
+$$
+% [heat_content_v3.pdf]
+The inequality is strict if $m>1$.
+% [heat_content_v3.pdf]
+\end{prop}
+
+\begin{proof}
+The symmetric sector is the DN interval
+of length $L/2$.
+% [heat_content_v3.pdf]
+An antisymmetric function on a pumpkin
+vanishes at both vertices and yields a
+DD interval of the paired edge length.
+% [heat_content_v3.pdf]
+This gives the decomposition.
+% [heat_content_v3.pdf]
+
+Concatenation embeds
+$\bigoplus_jH_0^1(0,\ell_j)$ into
+$H_0^1(0,L/2)$, preserving norm and energy.
+% [heat_content_v3.pdf]
+Min--max therefore gives
+$$\sum_j\ThDD{\ell_j}(t)\le\ThDD{L/2}(t),
+$$
+strictly for $m>1$, since the lowest
+eigenvalue on the disconnected union is
+strictly larger.
+% [heat_content_v3.pdf]
+Finally
+$$\ThDN{L/2}(t)+\ThDD{L/2}(t)=\ThDD L(t)
+$$
+by separating odd and even frequencies.
+% [heat_content_v3.pdf]
+\end{proof}
+
+\subsection{Balanced and universal trace bounds}
+
+ 
+\begin{theo}[Balanced quotients and rigidity]
+\label{thm:balanced}
+If every vertex of $\widehat{\Graph}$ has
+even degree, then
+$$\lambda_n(\Graph;\mVD)\ge\frac{n^2\pi^2}{L^2},
+ \qquad
+ \Trace_{\Graph}(t)\le\ThDD L(t).
+$$
+% [heat_content_v3.pdf]
+Equality of traces at one positive time
+holds if and only if the rooted quotient
+is a marked cycle.
+\end{theo}
+
+\begin{proof}
+A connected even-degree graph has an Euler
+circuit beginning at $o$.
+% [heat_content_v3.pdf]
+Pullback along its edgewise isometric
+parametrization identifies the graph
+form domain with a subspace of
+$H_0^1(0,L)$, preserving norm and energy.
+% [heat_content_v3.pdf]
+Min--max yields the eigenvalue inequality,
+and summation gives the trace inequality.
+% [heat_content_v3.pdf]
+
+If equality holds at $t_0>0$, all
+nonnegative terms
+$$\e^{-n^2\pi^2t_0/L^2}-\e^{-\lambda_nt_0}
+$$
+must vanish.
+Hence the spectra agree and the traces
+agree for every positive time.
+
+On the quotient, the short-time trace
+constant is
+$$\frac{|V(\widehat{\Graph})|-1
+             -|E(\widehat{\Graph})|}{2}.
+$$
+% [heat_content_v3.pdf]
+Equality with the constant
+$-1/2$ (valid for the interval with two Dirichlet boundary conditions) gives $|E|=|V|$.
+Every degree is a positive even integer,
+while the average degree is two.
+Thus every degree is two, and the quotient
+is a cycle.
+
+Conversely, cutting a marked Dirichlet
+cycle at its root identifies its operator
+with the operator on the interval with two Dirichlet boundary conditions.
+% [heat_content_v3.pdf]
+\end{proof}
+ 
+
+The even-degree condition on the quotient
+is equivalent to requiring that every
+odd-degree vertex of the original graph
+lie in $\mVD$.
+% [heat_content_v3.pdf]
+
+\begin{theo}\label{thm:universal-trace}
+For every graph pair and every $n\ge1$,
+$$\lambda_n(\Graph;\mVD)
+ \ge\left(\frac{n\pi}{2L}\right)^2.
+$$
+% [heat_content_v3.pdf]
+Consequently
+$$\Trace_{\Graph}(t)
+ \le\ThDD{2L}(t)
+ =\ThDN L(t)+\ThDD L(t)
+ \le2\ThDN L(t).
+$$
+% [heat_content_v3.pdf]
+\end{theo}
+
+\begin{proof}
+The case $n=1$ is the mixed-interval bound.
+% [heat_content_v3.pdf]
+For $n\ge2$, removing Dirichlet constraints
+gives
+$\lambda_n(\Graph;\mVD)\ge\lambda_n^K(\Graph)$,
+and Friedlander's inequality for the
+standard spectrum, numbered from
+$\lambda_1^K=0$, gives the stated bound
+\cite{Friedlander,Kurasov}.
+% [heat_content_v3.pdf]
+Separate odd and even frequencies to
+obtain the trace identity.
+% [heat_content_v3.pdf]
+\end{proof}
+
+\subsection{Short times and the remaining bridgeless question}
+
+The short-time expansions are
+\begin{equation}\label{eq:trace-small}
+ \Trace_{\Graph}(t)
+ =
+ \frac{L}{\sqrt{4\pi t}}
+ +\frac{|V\setminus\mVD|-|E|}{2}
+ +O(t^{-1/2}\e^{-c/t})
+\end{equation}
+and
+\begin{equation}\label{eq:content-small}
+ Q_{\Graph}(t)
+ =
+ L-\frac{2\sqrt t}{\sqrt\pi}
+       \sum_{v\in\mVD}\deg v
+ +O(\e^{-c/t}).
+\end{equation}
+% [heat_content_v3.pdf]
+For the trace, Kirchhoff and Dirichlet
+vertices contribute $(2-\deg v)/4$ and
+$-\deg v/4$, respectively
+\cite{Roth,Bolte,Borthwick}.
+% [heat_content_v3.pdf]
+For heat content, cutting all Dirichlet
+incidences reduces the degree-weighted
+statement to the leaf setting, with each
+Dirichlet germ contributing
+$2\sqrt{t/\pi}$ \cite{BM}.
+% [heat_content_v3.pdf]
+
+ 
+\begin{rem}[What endpoint-time arguments establish]
+If $\widehat{\Graph}$ is bridgeless,
+every vertex has degree at least two.
+% [heat_content_v3.pdf]
+Hence the quotient's trace constant is
+at most $-1/2$, with equality precisely
+when the quotient is a cycle.
+% [heat_content_v3.pdf]
+It follows that
+$\Trace_{\Graph}(t)<\ThDD L(t)$ for all
+sufficiently small $t>0$ unless the
+quotient is a cycle, in which case the
+traces agree identically.
+% [heat_content_v3.pdf]
+
+For large times the strict comparison
+follows whenever
+$\lambda_1(\Graph;\mVD)>\pi^2/L^2$.
+The non-strict bound
+$\lambda_1\ge\pi^2/L^2$ does not alone
+settle equality, because multiplicity
+and the remaining spectrum then matter.
+
+The balanced case is settled by
+\autoref{thm:balanced}, and doubled
+paths by \autoref{prop:doubled-trace}.
+% [heat_content_v3.pdf]
+Without an additional equality analysis,
+we do not claim that the first-eigenvalue
+bound alone settles the large-time
+comparison for every bridgeless quotient.
+\end{rem}
+ 
+
+For the unrestricted class, every graph
+other than the mixed interval has strictly
+larger first eigenvalue and is eventually
+beaten by the mixed-interval trace.
+% [heat_content_v3.pdf]
+\autoref{prop:pitchfork} shows that
+the mixed interval does not maximize the
+trace at small times.
+% [heat_content_v3.pdf]
+Therefore no single graph maximizes the
+heat trace at every time among all graph
+pairs of fixed length.
+% [heat_content_v3.pdf]
+
+%\begin{revision}
+
+\subsection{The heat-content to heat-trace ratio}
+\label{subsec:content-trace-ratio}
+
+%Throughout this subsection, $\Graph$ is a finite connected metric graph of length $L>0$, with a nonempty Dirichlet vertex set $V_D$ and standard conditions elsewhere.
+% [heat_content_v3.pdf]
+%The Laplacian $\Delta_{\Graph}$ is positive, and we
+Let us write
+$$R_{\Graph}(t)
+  :=
+  \frac{Q_{\Graph}(t)}{\Theta_{\Graph;\mVD}(t)},
+  \qquad t>0.
+$$
+The ratio has the dimension of length, rather than being
+invariant under spatial scaling.
+Its optimal bounds in terms of length alone are $0$ and
+$L$, even at a prescribed positive time.
+Additional geometric or combinatorial information is
+therefore needed for a positive lower bound.
+
+\begin{prop}[Scaling, spectral bounds, and large times]
+\label{prop:ratio-basic}
+Let $c\Graph$ denote the graph obtained by multiplying
+every edge length by $c>0$, with the corresponding
+vertex conditions.
+Then
+$$Q_{c\Graph;\mVD}(t)=cQ_{\Graph}(t/c^2),
+  \qquad
+  \Theta_{c\Graph;\mVD}(t)=\Theta_{\Graph}(t/c^2),
+  \qquad
+  R_{c\Graph;\mVD}(t)=cR_{\Graph}(t/c^2).
+$$
+Consequently the dimensionless function
+$$\mathcal R_{\Graph}(\tau)
+  :=
+  \frac{R_{\Graph}(L^2\tau)}{L},
+  \qquad \tau>0,
+$$
+is invariant under uniform spatial scaling.
+
+Let $m_1$ be the multiplicity of
+$\lambda_1=\lambda_1(\Graph;\mVD)$, let $P_1$ be the
+orthogonal projection onto its eigenspace, and put
+$$A_1:=\|P_1\mathbf 1\|_2^2,
+  \qquad
+  D_{\Graph}(t)
+  :=
+  \sum_{j\ge1}e^{-(\lambda_j-\lambda_1)t}.
+$$
+Then
+$$0<
+  \frac{A_1}{D_{\Graph}(t)}
+  \le R_{\Graph}(t)
+  \le\frac{L}{D_{\Graph}(t)}
+  <\frac{L}{m_1}
+  \le L
+  \qquad(t>0).
+$$
+Moreover,
+$$\lim_{t\to\infty}R_{\Graph}(t)
+  =
+  \frac{\|P_1\mathbf 1\|_2^2}{m_1}.
+$$
+If the ground state is simple and $\varphi_1$ is
+$L^2$-normalized, this limit is
+$$\left|\int_{\Graph}\varphi_1(x)\,dx\right|^2.
+$$
+\end{prop}
+
+\begin{proof}
+The map
+$$U_c:L^2(\Graph)\longrightarrow L^2(c\Graph),
+  \qquad
+  (U_cf)(cx)=c^{-1/2}f(x),
+$$
+is unitary and satisfies
+$$\Delta_{c\Graph;\mVD}U_c
+  =
+  c^{-2}U_c\Delta_{\Graph},
+  \qquad
+  \mathbf 1_{c\Graph;\mVD}
+  =
+  c^{1/2}U_c\mathbf 1_{\Graph}.
+$$
+Functional calculus gives the scaling identities,
+and substituting the scaled length $cL$ proves
+invariance of $\mathcal R_{\Graph}$.
+
+Choose a real orthonormal eigenbasis $(\varphi_j)$ and set
+$$b_j
+  :=
+  \left|\int_{\Graph}\varphi_j(x)\,dx\right|^2.
+$$
+The spectral representations and Parseval's identity give
+$$Q_{\Graph}(t)
+  =
+  \sum_{j\ge1}b_je^{-\lambda_jt},
+  \qquad
+  \Theta_{\Graph}(t)
+  =
+  \sum_{j\ge1}e^{-\lambda_jt},
+  \qquad
+  \sum_{j\ge1}b_j=L.
+$$
+% [heat_content_v3.pdf]
+In particular,
+$$A_1
+  \le e^{\lambda_1t}Q_{\Graph}(t)
+  \le L,
+  \qquad
+  e^{\lambda_1t}\Theta_{\Graph}(t)
+  =
+  D_{\Graph}(t).
+$$
+A nonnegative nonzero ground state exists, so
+$A_1>0$.
+% [heat_content_v3.pdf]
+Furthermore,
+$$D_{\Graph}(t)
+  =
+  m_1+
+  \sum_{\lambda_j>\lambda_1}
+       e^{-(\lambda_j-\lambda_1)t}
+  >m_1,
+$$
+which proves all the bounds.
+
+As $t\to\infty$,
+$$e^{\lambda_1t}Q_{\Graph}(t)\longrightarrow A_1,
+  \qquad
+  e^{\lambda_1t}\Theta_{\Graph}(t)\longrightarrow m_1.
+$$
+For the numerator, dominated convergence follows from
+$\sum_jb_j=L$.
+For the denominator, fix $t_0>0$ and dominate the
+summands for $t\ge t_0$ by the summable sequence
+$e^{-(\lambda_j-\lambda_1)t_0}$.
+Taking the quotient proves the limit.
+\end{proof}
+
+The following explicit family will establish sharpness
+of the upper bound.
+
+\begin{lemma}[An explicit star family]
+\label{lem:ratio-star}
+For $N\ge2$, let $\mathcal S_N$ be a star with $N+1$
+edges, all of length
+$$\ell_N=\frac{L}{N+1}.
+$$
+Exactly one outer endpoint is Dirichlet, the other
+$N$ outer endpoints are Neumann, and the central
+vertex is Kirchhoff.
+Put
+$$\alpha_N=\arctan(N^{-1/2}),
+  \qquad
+  z_{m,N}=m\pi+\alpha_N
+  \quad(m\in\mathbb Z).
+$$
+Then
+$$\Theta_{\mathcal S_N}(t)
+  =
+  \sum_{m\in\mathbb Z}
+       e^{-z_{m,N}^2t/\ell_N^2}
+  +
+  (N-1)\Theta_{\ell_N}^{DN}(t),
+$$
+and
+$$Q_{\mathcal S_N}(t)
+  =
+  \ell_N
+  \sum_{m\in\mathbb Z}
+       \frac{e^{-z_{m,N}^2t/\ell_N^2}}{z_{m,N}^2}.
+$$
+In particular, the ground-state eigenvalue and its
+heat-content coefficient are
+$$\lambda_1(\mathcal S_N)
+  =
+  \frac{\alpha_N^2}{\ell_N^2},
+  \qquad
+  \gamma_N
+  :=
+  \left|\int_{\mathcal S_N}\varphi_1\,dx\right|^2
+  =
+  \frac{\ell_N}{\alpha_N^2}.
+$$
+\end{lemma}
+
+\begin{proof}
+Decompose the form domain into functions symmetric
+on the $N$ Neumann arms and their orthogonal
+complement.
+
+In the orthogonal complement, the function is zero
+on the Dirichlet edge, vanishes at the centre, and
+its values on the Neumann arms sum to zero at
+corresponding points.
+This gives $N-1$ copies of the DN interval
+Laplacian on an edge of length $\ell_N$.
+All these eigenfunctions have zero integral.
+
+In the symmetric sector, write $\lambda=k^2$ and
+$z=k\ell_N$.
+A function with central value one has the form
+$$
+f_D(x)=\frac{\sin(kx)}{\sin z}
+  \quad(0\le x\le\ell_N)
+$$
+on the Dirichlet edge, parametrized from its
+Dirichlet endpoint, and
+$$
+f_A(y)=\frac{\cos(k(\ell_N-y))}{\cos z}
+  \quad(0\le y\le\ell_N)
+$$
+on each Neumann arm, parametrized from the centre.
+The Kirchhoff condition is
+$$
+-k\cot z+Nk\tan z=0,
+$$
+or equivalently
+$$
+\tan^2z=\frac1N.
+$$
+The values $\sin z=0$ or $\cos z=0$ give only the
+zero function in this sector.
+The symmetric eigenvalues are therefore precisely
+$$
+\frac{(m\pi+\alpha_N)^2}{\ell_N^2},
+  \qquad m\in\mathbb Z.
+$$
+Using $\cos^2z=N\sin^2z$, direct integration gives
+$$
+\|f\|_2^2
+  =
+  \frac{\ell_N}{\sin^2z},
+  \qquad
+  \int_{\mathcal S_N}f\,dx
+  =
+  \frac1{k\sin z}.
+$$
+Thus the squared integral of the normalized
+eigenfunction is
+$$
+\frac{\left|\int f\right|^2}{\|f\|_2^2}
+  =
+  \frac1{k^2\ell_N}
+  =
+  \frac{\ell_N}{z^2}.
+$$
+The trace and heat-content formulas follow by
+summing the symmetric and antisymmetric sectors.
+The smallest absolute symmetric frequency is
+$\alpha_N$, and every antisymmetric frequency is
+at least $\pi/2$, proving the ground-state assertions.
+\end{proof}
+
+\begin{theo}[Optimal length-only bounds at fixed time]
+\label{thm:ratio-sharp}
+For every $L,t>0$,
+$$\inf_{\substack{|\Graph|=L\\ \mVD\ne\varnothing}}
+       R_{\Graph}(t)=0,
+  \qquad
+  \sup_{\substack{|\Graph|=L\\ \mVD\ne\varnothing}}
+       R_{\Graph}(t)=L.
+$$
+Neither endpoint is attained.
+
+The same infimum and supremum hold under either
+of the following restrictions, considered separately:
+\begin{enumerate}
+\item the Dirichlet quotient is balanced and bridgeless;
+\item $\Graph$ is a tree with exactly one Dirichlet
+      vertex, which is a leaf.
+\end{enumerate}
+In the second class the Dirichlet operator is
+irreducible.
+\end{theo}
+
+\begin{proof}
+\autoref{prop:ratio-basic} gives the strict
+bounds $0<R_{\Graph}(t)<L$.
+We construct sequences approaching both endpoints.
+
+\medskip
+\noindent
+\emph{Lower endpoint, including balanced bridgeless
+quotients.}
+Let $\mathcal F_N$ consist of $N$ loops of length
+$\ell=L/N$, all attached to one Dirichlet vertex.
+Its quotient is the graph itself; it is balanced
+and bridgeless.
+Cutting at the Dirichlet vertex makes its operator
+the direct sum of $N$ intervals with two Dirichlet boundary conditions operators.
+Hence
+$$
+R_{\mathcal F_N}(t)
+  =
+  \frac{Q_\ell^{DD}(t)}{\Theta_\ell^{DD}(t)}.
+$$
+The expansion for the interval with two Dirichlet boundary conditions gives
+$$
+Q_\ell^{DD}(t)
+  =
+  \sum_{r\ge0}
+  \frac{8\ell}{(2r+1)^2\pi^2}
+  e^{-(2r+1)^2\pi^2t/\ell^2},
+  \qquad
+  \Theta_\ell^{DD}(t)
+  =
+  \sum_{j\ge1}e^{-j^2\pi^2t/\ell^2}.
+$$
+% [heat_content_v3.pdf]
+Every heat-content coefficient, including the zero
+coefficients at even frequencies, is at most
+$8\ell/\pi^2$.
+Consequently
+$$0<R_{\mathcal F_N}(t)
+  \le\frac{8L}{\pi^2N}\longrightarrow0.
+$$
+This estimate holds for every $t>0$.
+
+\medskip
+\noindent
+\emph{Upper endpoint for trees with one Dirichlet leaf.}
+Use $\mathcal S_N$ from \autoref{lem:ratio-star},
+and put
+$$\tau_N=\frac{t}{\ell_N^2},
+  \qquad
+  E_N(t)
+  :=
+  e^{\lambda_1(\mathcal S_N)t}
+       \Theta_{\mathcal S_N}(t)-1.
+$$
+Since $0<\alpha_N\le\pi/4$, for $m\ne0$ and $r\ge0$,
+$$(m\pi+\alpha_N)^2-\alpha_N^2
+  \ge\frac{\pi^2m^2}{2},
+$$
+and
+$$\pi^2(r+\tfrac12)^2-\alpha_N^2
+  \ge\frac{3\pi^2}{16}(r+1)^2.
+$$
+The trace formula therefore implies
+$$E_N(t)
+  \le
+  2\sum_{j\ge1}e^{-\pi^2j^2\tau_N/2}
+  +(N-1)\sum_{j\ge1}
+                  e^{-3\pi^2j^2\tau_N/16}.
+$$
+Using $j^2\ge j$, we obtain universal constants
+$C,c>0$ such that
+$$E_N(t)\le C(N+1)e^{-c\tau_N}
+  \qquad(\tau_N\ge1).
+$$
+At fixed $L,t>0$, $\tau_N=t(N+1)^2/L^2$, so
+$E_N(t)\to0$.
+
+The ground-state contribution gives
+$$Q_{\mathcal S_N}(t)
+  \ge\gamma_Ne^{-\lambda_1(\mathcal S_N)t}.
+$$
+Moreover, every heat-content coefficient in
+\autoref{lem:ratio-star} is at most $\gamma_N$.
+Thus
+$$\frac{\gamma_N}{1+E_N(t)}
+  \le R_{\mathcal S_N}(t)
+  \le\gamma_N.
+$$
+Finally,
+$$\gamma_N
+  =
+  \frac{L}
+  {(N+1)\arctan^2(N^{-1/2})}
+  \longrightarrow L.
+$$
+Therefore $R_{\mathcal S_N}(t)\to L$.
+
+\medskip
+\noindent
+\emph{Upper endpoint for balanced bridgeless quotients.}
+Replace every edge of $\mathcal S_N$ by two
+parallel edges of length $\ell_N/2$ and call the
+result $\mathcal D_N$.
+Its total length remains $L$.
+The central degree is $2(N+1)$ and every outer
+degree is two, so it is balanced and bridgeless.
+
+Functions equal on each parallel pair form a
+reducing subspace.
+Under the change of variables $x=2y$, their
+$L^2$ norm agrees with the norm on $\mathcal S_N$
+and their energy is four times the original energy.
+The complementary subspace is the direct sum of
+$N+1$ intervals  with two Dirichlet boundary conditions, each of
+length $\ell_N/2$.
+Since the constant function lies in the symmetric
+subspace, this gives
+$$Q_{\mathcal D_N}(t)=Q_{\mathcal S_N}(4t),
+$$
+$$\Theta_{\mathcal D_N}(t)
+  =
+  \Theta_{\mathcal S_N}(4t)
+  +(N+1)\Theta_{\ell_N/2}^{DD}(t).
+$$
+The additional trace, relative to the symmetric
+ground-state exponential, is
+$$(N+1)\sum_{j\ge1}
+  \exp\left(
+     -4(\pi^2j^2-\alpha_N^2)\frac{t}{\ell_N^2}
+  \right),
+$$
+which tends to zero by the same estimate used above.
+Hence
+$$R_{\mathcal D_N}(t)\longrightarrow L.
+$$
+
+\medskip
+\noindent
+\emph{Lower endpoint for trees with one Dirichlet leaf.}
+Let $\mathcal T_N$ be a broom with a Dirichlet stem
+of length
+$$a_N=\frac{L}{N^5+1}
+$$
+and $N$ equal Neumann arms of length
+$$b_N=\frac{LN^4}{N^5+1}.
+$$
+Thus $a_N+Nb_N=L$ and $a_N/b_N=N^{-4}$.
+
+The antisymmetric arm sector has the eigenvalue
+$$\mu_N=\kappa_N^2,
+  \qquad
+  \kappa_N=\frac{\pi}{2b_N},
+$$
+with multiplicity at least $N-1$.
+The positive symmetric ground state has eigenvalue
+$k_N^2$, where $k_N\in(0,\kappa_N)$ is the unique
+solution of
+$$\cot(k_Na_N)=N\tan(k_Nb_N).
+$$
+Indeed, the left side is decreasing and the right
+side increasing on this interval, and the resulting
+sine--cosine eigenfunction is strictly positive
+away from the Dirichlet endpoint.
+
+Put
+$$\delta_N=\frac{\pi}{2}-k_Nb_N.
+$$
+The secular equation becomes
+$$\tan\delta_N=N\tan(k_Na_N).
+$$
+Since
+$$0<k_Na_N
+  <\kappa_Na_N
+  =\frac{\pi}{2N^4}
+  \le\frac{\pi}{4},
+$$
+the elementary bound $\tan x\le2x$ on this range
+gives
+$$\delta_N
+  \le\tan\delta_N
+  \le2N\kappa_Na_N
+  =\frac{\pi}{N^3}.
+$$
+Consequently
+$$0<\mu_N-k_N^2
+  =
+  (\kappa_N-k_N)(\kappa_N+k_N)
+  \le\frac{\pi\delta_N}{b_N^2}
+  \le
+  \frac{\pi^2}{NL^2}(1+N^{-5})^2
+  \le\frac{2\pi^2}{NL^2}.
+$$
+Using the general heat-content bound and the
+$N-1$ antisymmetric modes in the trace,
+$$Q_{\mathcal T_N}(t)\le Le^{-k_N^2t},
+  \qquad
+  \Theta_{\mathcal T_N}(t)
+  \ge(N-1)e^{-\mu_Nt},
+$$
+we obtain
+$$R_{\mathcal T_N}(t)
+  \le
+  \frac{L}{N-1}
+  \exp\left(\frac{2\pi^2t}{NL^2}\right)
+  \longrightarrow0.
+$$
+Every $\mathcal T_N$ has exactly one Dirichlet
+leaf and remains connected after that leaf is
+removed.
+This completes all the sharpness assertions.
+\end{proof}
+
+\begin{rem}[What the length-only result excludes]
+\autoref{thm:ratio-sharp} rules out a positive
+lower bound depending only on $L$ and $t$, and
+rules out an upper bound strictly smaller than
+$L$ at any prescribed pair $(L,t)$.
+
+The upper sharpness family does not retain a large
+amount of heat: for $\mathcal S_N$,
+$$\lambda_1(\mathcal S_N)
+  =
+  \frac{(N+1)^2}{L^2}\arctan^2(N^{-1/2})
+  \sim\frac{N}{L^2},
+$$
+so both heat content and heat trace tend to zero
+at fixed positive time.
+Their ratio approaches $L$ because the surviving
+normalized ground state has squared integral
+approaching $L$.
+\end{rem}
+
+\begin{rem}[The interval ratios]
+For both interval models of length $L$, the
+heat-content coefficients are bounded by
+$8L/\pi^2$, with a strictly smaller coefficient
+at some higher eigenvalue.
+% [heat_content_v3.pdf]
+Therefore, for every finite $t>0$,
+$$R_{I_L^{DN}}(t)<\frac{8L}{\pi^2},
+  \qquad
+  R_{I_L^{DD}}(t)<\frac{8L}{\pi^2},
+$$
+whereas
+$$\lim_{t\to\infty}R_{I_L^{DN}}(t)
+  =
+  \lim_{t\to\infty}R_{I_L^{DD}}(t)
+  =
+  \frac{8L}{\pi^2}.
+$$
+Indeed, the normalized first eigenfunctions are
+$\sqrt{2/L}\cos(\pi x/(2L))$ and
+$\sqrt{2/L}\sin(\pi x/L)$, respectively, and
+both have squared integral $8L/\pi^2$.
+In particular, neither interval is a universal
+maximizer of the ratio.
+\end{rem}
+
+\begin{prop}[Small-time expansion]
+\label{prop:ratio-small-time}
+Let
+$$d=\deg o=\sum_{v\in V_D}\deg v,
+  \qquad
+  \beta=\beta_1(\widehat{\Graph}),
+  \qquad
+  \widehat{\Graph}=\Graph/V_D.
+$$
+Then, for every fixed graph pair,
+$$R_{\Graph}(t)
+  =
+  \sqrt{4\pi t}
+  +
+  \frac{2\pi\beta-4d}{L}\,t
+  +
+  O(t^{3/2})
+  \qquad(t\downarrow0).
+$$
+In particular,
+$$R_{\Graph}(t)\sim\sqrt{4\pi t}.
+$$
+This asymptotic statement is not uniform over
+graphs of fixed total length.
+\end{prop}
+
+\begin{proof}
+The degree-weighted heat-content expansion and
+the trace expansion on the rooted quotient give
+$$Q_{\Graph}(t)
+  =
+  L-\frac{2d}{\sqrt\pi}\sqrt t+O(e^{-c/t}),
+$$
+and
+$$\Theta_{\Graph}(t)
+  =
+  \frac{L}{\sqrt{4\pi t}}
+  +
+  \frac{|V(\widehat{\Graph})|-1
+               -|E(\widehat{\Graph})|}{2}
+  +
+  O(t^{-1/2}e^{-c/t}).
+$$
+% [heat_content_v3.pdf]
+Since the quotient is connected,
+$$\beta=|E(\widehat{\Graph})|
+        -|V(\widehat{\Graph})|+1,
+$$
+and therefore
+$$\Theta_{\Graph}(t)
+  =
+  \frac{L}{\sqrt{4\pi t}}
+  -\frac{\beta}{2}
+  +O(t^{-1/2}e^{-c/t}).
+$$
+Writing $r=\sqrt t$ and expanding the reciprocal,
+$$R_{\Graph}(t)
+  =
+  2\sqrt\pi\,r
+  \left(
+    1+\frac{\beta\sqrt\pi-2d/\sqrt\pi}{L}r
+    +O(r^2)
+  \right),
+$$
+which is the asserted formula.
+
+For nonuniformity, use $\mathcal S_N$ from
+\autoref{lem:ratio-star} at the times
+$$t_N=\frac{L^2}{N}.
+$$
+Then
+$$\frac{t_N}{\ell_N^2}
+  =
+  \frac{(N+1)^2}{N}\longrightarrow\infty,
+$$
+and the error estimate in the proof of
+\autoref{thm:ratio-sharp} still gives
+$E_N(t_N)\to0$.
+Thus
+$$R_{\mathcal S_N}(t_N)\longrightarrow L,
+$$
+although $t_N\downarrow0$.
+In fact,
+$$\frac{R_{\mathcal S_N}(t_N)}
+       {\sqrt{4\pi t_N}}
+  \sim\frac{\sqrt N}{2\sqrt\pi}
+  \longrightarrow\infty.
+$$
+This proves nonuniformity and also shows that
+there is no finite universal constant $C$ such that
+$$R_{\Graph}(t)\le C\sqrt t
+$$
+for all graph pairs and all positive times.
+\end{proof}
+
+\begin{exa}[The leading small-time term is not an upper bound]
+Take a doubled path with two pumpkins and one
+Dirichlet terminal vertex.
+Its rooted quotient has $d=2$ and $\beta=2$.
+Consequently
+$$R_{\Graph}(t)
+  =
+  \sqrt{4\pi t}
+  +
+  \frac{4(\pi-2)}{L}\,t
+  +
+  O(t^{3/2})
+  >
+  \sqrt{4\pi t}
+$$
+for all sufficiently small positive times.
+Thus even for an individual fixed graph,
+the leading asymptotic term need not bound
+the ratio from above.
+\end{exa}
+
+Although length alone cannot yield a positive
+lower bound, controlling the number of edges
+does provide one.
+
+\begin{prop}[A lower bound with controlled edge count]
+\label{prop:ratio-edge-count}
+Suppose that a presentation of $\Graph$ has $M$
+edges and total length $L$.
+Then, for every $t>0$,
+$$R_{\Graph}(t)
+  \ge
+  \frac{
+    M Q_{L/M}^{DD}(t)
+  }{
+    \displaystyle
+    \min\left\{
+      \Theta_{2L}^{DD}(t),\
+      M+\frac{L}{\sqrt{4\pi t}}
+    \right\}
+  }
+  >0.
+$$
+For fixed $L$ and $M$, the displayed lower bound
+is asymptotic to $\sqrt{4\pi t}$ as $t\downarrow0$.
+\end{prop}
+
+No optimality for fixed $M$ is asserted.
+
+\begin{proof}
+Imposing Dirichlet conditions at every vertex
+decreases heat content and decouples the edges.
+% [heat_content_v3.pdf]
+Thus, if their lengths are $\ell_1,\dots,\ell_M$,
+$$Q_{\Graph}(t)
+  \ge
+  \sum_{e=1}^M Q_{\ell_e}^{DD}(t).
+$$
+
+We claim that $\ell\mapsto Q_\ell^{DD}(t)$ is
+convex.
+To prove this, let $(B_s)_{s\ge0}$ be real Brownian
+motion with generator $\frac{\dd^2}{\dd x^2}$, so that
+$\mathbb E B_s^2=2s$, and define its range up to
+time $t$ by
+$$\mathscr B_t
+  :=
+  \max_{0\le s\le t}B_s
+  -
+  \min_{0\le s\le t}B_s.
+$$
+For a fixed Brownian path starting at zero, the
+set of initial positions $x\in(0,\ell)$ for which
+$x+B_s$ remains in $(0,\ell)$ up to time $t$
+has length
+$$(\ell-\mathscr B_t)_+.
+$$
+The absorbing heat-semigroup representation and
+Tonelli's theorem therefore give
+$$Q_\ell^{DD}(t)
+  =
+  \mathbb E\bigl[(\ell-\mathscr B_t)_+\bigr].
+$$
+The right-hand side is convex in $\ell$.
+Jensen's inequality yields
+$$Q_{\Graph}(t)
+  \ge
+  \sum_{e=1}^M Q_{\ell_e}^{DD}(t)
+  \ge
+  M Q_{L/M}^{DD}(t).
+$$
+
+For the denominator, the universal trace
+comparison established above gives
+$$\Theta_{\Graph}(t)\le\Theta_{2L}^{DD}(t).
+$$
+% [heat_content_v3.pdf]
+Independently, replacing all vertex conditions
+by separate Neumann conditions on every edge
+enlarges the form domain.
+Min--max therefore gives
+$$\Theta_{\Graph}(t)
+  \le
+  \sum_{e=1}^M\Theta_{\ell_e}^{NN}(t).
+$$
+For each edge,
+$$\Theta_\ell^{NN}(t)
+  =
+  1+\sum_{j\ge1}e^{-\pi^2j^2t/\ell^2}
+  \le
+  1+\int_0^\infty e^{-\pi^2x^2t/\ell^2}\,dx
+  =
+  1+\frac{\ell}{\sqrt{4\pi t}}.
+$$
+Consequently
+$$\Theta_{\Graph}(t)
+  \le
+  M+\frac{L}{\sqrt{4\pi t}}.
+$$
+Combining the two denominator bounds with the
+numerator bound proves the inequality.
+
+Finally, at fixed $L,M$,
+$$M Q_{L/M}^{DD}(t)=L+O(\sqrt t),
+$$
+while
+$$\Theta_{2L}^{DD}(t)
+  \sim\frac{2L}{\sqrt{4\pi t}},
+  \qquad
+  M+\frac{L}{\sqrt{4\pi t}}
+  \sim\frac{L}{\sqrt{4\pi t}}.
+$$
+% [heat_content_v3.pdf]
+For sufficiently small $t$, the second expression
+is the smaller denominator.
+The resulting quotient is asymptotic to
+$\sqrt{4\pi t}$.
+\end{proof}
+
+\begin{rem}[Dependence on the presentation]
+The edge count in \autoref{prop:ratio-edge-count}
+refers to the chosen presentation.
+Inserting non-Dirichlet degree-two vertices does
+not change the operator, but increases $M$ and
+weakens this bound.
+Indeed, convexity and $Q_0^{DD}(t)=0$ imply that
+$M Q_{L/M}^{DD}(t)$ is nonincreasing in $M$,
+whereas the displayed denominator is
+nondecreasing in $M$.
+Thus a presentation without unnecessary
+degree-two subdivisions is preferable.
+\end{rem}
+
+%\end{revision}
+\section{Open problems}
+
+ 
+\begin{conj}[Heat content and inradius]
+\label{conj:terminal-mass}
+Let $\rho=\inr(\Graph;\mVD)$ and
+$$\dmu{L,\rho}
+ =
+\dd x|_{[0,\rho]}+(L-\rho)\delta_\rho.
+$$
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Then
+$$Q_{\Graph}(t)\le\Qtm(L,\rho;t)
+ \qquad(t>0).
+$$
+% [heat_content_v3.pdf]
+\end{conj}
+
+The corresponding ground-state and
+time-integrated comparisons are known:
+$$\lambda_1(\Graph;\mVD)\ge\Lambda(L,\rho),
+ \qquad
+ \int_0^\infty Q_{\Graph}(t)\dd t
+ \le\int_0^\infty\Qtm(L,\rho;t)\dd t
+ =\Ttm(L,\rho).
+$$
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+These are not two endpoint-time statements:
+the second is an integral over all times,
+and neither statement by itself implies
+timewise ordering.
+
+For $\rho<L$, strictness of the
+length--inradius eigenvalue comparison
+does imply the conjectured strict
+inequality for all sufficiently large
+times.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+Indeed, the terminal-mass heat content
+has a positive ground-state coefficient
+and a strictly smaller decay rate.
+When $\rho=L$, the graph is the mixed
+interval up to the allowed subdivisions,
+so equality holds.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+The failure of the shifted-kernel
+domination discussed in Section 6
+prevents a direct iteration of that
+particular elliptic argument.
+% [heat_content_v3.pdf]
+A proof of the conjecture needs an
+additional mechanism.
+
+%\paragraph{Further questions.}
+%\begin{enumerate}
+%\item
+%Prove Conjecture~\ref{conj:rigidity} on
+%the Dirichlet quotient.
+%
+%\item
+%Decide whether
+%$\Trace_{\Graph}(t)\le\ThDD L(t)$ holds
+%for all $t>0$ whenever the Dirichlet
+%quotient is bridgeless.
+%% [heat_content_v3.pdf]
+%Outside the balanced class, the
+%large-time spectral equality case
+%also deserves explicit treatment.
+%
+%\item
+%Determine optimal multiplicity profiles
+%above the largest-edge threshold.
+%% [heat_content_v3.pdf]
+%
+%\item
+%Determine the optimal coefficient in
+%the pointed-Gromov--Hausdorff version
+%of the integrated heat-content deficit.
+%
+%\item
+%Develop geometric stability for the
+%DD comparison relative to the full
+%family of extremizing rooted quotients,
+%rather than only a marked cycle.
+%% [heat_content_v3.pdf]
+%A suitable distance must degenerate
+%along the unequal pumpkin family.
+%% [heat_content_v3.pdf]
+%
+%\item
+%Investigate whether a terminal-mass
+%heat-content comparison can incorporate
+%the resistance radius, whose elliptic
+%comparison is already available.
+%% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+%
+%\item
+%Extend the profile comparison to
+%nonlinear diffusion and the
+%$p$-Laplacian, separating the analytic
+%comparison principle from realization
+%of the coefficient by a graph.
+%% [heat_content_v3.pdf]
+%For attractive couplings the flux
+%identity gains vertex terms without
+%an automatic favorable sign.
+%% [heat_content_v3.pdf]
+%\end{enumerate}
+
+% The original unsupported numerical-experiment paragraph
+% has been removed.
+% A reproducible computational appendix may be added only
+% after the code, data, graph generation, discretization,
+% time sampling, and error controls are supplied.
+% [heat_content_v3.pdf]
+
+ \textbf{AI statement.} All proofs have been obtained by alternatively prompting the four LLMs ChatGPT 6.0 Astra, Claude 5.5 Sonnet and Qwen 4.0 Max. The role of the human author is restricted to prompting and style polishing, including adding some references that seemed to be necessary to add context.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BandLevy}
+R.~Band and G.~L\'evy,
+\emph{Quantum graphs which optimize the spectral gap},
+Ann. Henri Poincar\'e \textbf{18} (2017), 3269--3323.
+% [heat_content_v3.pdf]
+
+\bibitem{Bennett}
+C.~Bennett and R.~Sharpley,
+\emph{Interpolation of Operators},
+Academic Press, 1988.
+% [heat_content_v3.pdf]
+
+\bibitem{BK}
+G.~Berkolaiko and P.~Kuchment,
+\emph{Introduction to Quantum Graphs},
+Math. Surveys Monogr. 186,
+American Mathematical Society, 2013.
+% [heat_content_v3.pdf]
+
+\bibitem{Surgery}
+G.~Berkolaiko, J.~B.~Kennedy, P.~Kurasov, and D.~Mugnolo,
+\emph{Surgery principles for the spectral analysis of quantum graphs},
+Trans. Amer. Math. Soc. \textbf{372} (2019), 5153--5197.
+% [heat_content_v3.pdf]
+
+\bibitem{BM}
+P.~Bifulco and D.~Mugnolo,
+\emph{On the heat content of compact quantum graphs},
+Ann. Henri Poincar\'e (2026),
+doi:10.1007/s00023-026-01755-3;
+arXiv:2502.09461.
+% [heat_content_v3.pdf]
+
+\bibitem{BT}
+P.~Bifulco and M.~T\"aufer,
+\emph{Faber--Krahn inequality for the heat content on quantum
+graphs via random walk expansion},
+Electron. J. Probab. \textbf{30} (2025), paper 158, 1--19,
+doi:10.1214/25-EJP1414.
+% [bifulco-täufer - Faber–Krahn inequality for the heat content on quantum graphs via random walk expansion.pdf]
+
+\bibitem{Bolte}
+J.~Bolte and S.~Endres,
+\emph{The trace formula for quantum graphs with general
+selfadjoint boundary conditions},
+Ann. Henri Poincar\'e \textbf{10} (2009), 189--223.
+% [heat_content_v3.pdf]
+
+\bibitem{Borthwick}
+D.~Borthwick, E.~M.~Harrell II, and K.~Jones,
+\emph{The heat kernel on the diagonal for a compact metric graph},
+Ann. Henri Poincar\'e \textbf{24} (2023), 1661--1680.
+% [heat_content_v3.pdf]
+
+\bibitem{Davies}
+E.~B.~Davies,
+\emph{Heat Kernels and Spectral Theory},
+Cambridge Tracts in Math. 92,
+Cambridge University Press, 1989.
+% [heat_content_v3.pdf]
+
+\bibitem{Friedlander}
+L.~Friedlander,
+\emph{Extremal properties of eigenvalues for a metric graph},
+Ann. Inst. Fourier \textbf{55} (2005), no.~1, 199--211.
+% [heat_content_v3.pdf]
+
+\bibitem{HLP}
+G.~H.~Hardy, J.~E.~Littlewood, and G.~P\'olya,
+\emph{Inequalities},
+Cambridge University Press, 1952.
+% [heat_content_v3.pdf]
+
+\bibitem{Euler}
+ {G.}~Karreskog, P.~Kurasov, and I.~Trygg Kupersmidt,
+\emph{Schr\"odinger operators on graphs:
+symmetrization and Eulerian cycles},
+Proc. Amer. Math. Soc. \textbf{144} (2016), 1197--1207.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+\bibitem{Kato}
+T.~Kato,
+\emph{Perturbation Theory for Linear Operators},
+2nd ed., Springer, 1976.
+% [heat_content_v3.pdf]
+
+\bibitem{Keller}
+M.~Keller, D.~Lenz, H.~Vogt, and R.~K.~Wojciechowski,
+\emph{Note on basic features of large time behaviour of heat kernels},
+J. Reine Angew. Math. \textbf{708} (2015), 73--95.
+% [heat_content_v3.pdf]
+
+\bibitem{Kurasov}
+P.~Kurasov,
+\emph{Spectral Geometry of Graphs},
+Operator Theory: Advances and Applications 293,
+Birkh\"auser/Springer, 2024.
+% [heat_content_v3.pdf]
+
+\bibitem{QFK}
+ {ChatGPT 6.0 Astra, Claude Sonnet 5.5,
+Qwen 4.0 Max, and Gemini 4, prompted by D.~Mugnolo,
+\emph{Quantitative Faber--Krahn estimates on metric graphs
+without selection principle},
+\url{https://github.com/DelioMugnolo/faber-krahn-on-metric-graphs/} Version 2.0, December 16, 2026.}
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+%
+% Editorial note:
+% This entry reproduces the credit line and version shown
+% in the supplied manuscript rather than silently resolving
+% its authorship presentation.
+% Replace it with the verified final bibliographic record
+% if the author supplies one.
+% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+\bibitem{MP}
+D.~Mugnolo and M.~Pl\"umer,
+\emph{On torsional rigidity and ground-state energy
+of compact quantum graphs},
+Calc. Var. Partial Differential Equations
+\textbf{62} (2023), article 27.
+% [heat_content_v3.pdf]
+
+\bibitem{Nicaise}
+S.~Nicaise,
+\emph{Spectre des r\'eseaux topologiques finis},
+Bull. Sci. Math. (2) \textbf{111} (1987), 401--413.
+% [heat_content_v3.pdf]
+
+\bibitem{Ouhabaz}
+E.~M.~Ouhabaz,
+\emph{Analysis of Heat Equations on Domains},
+Princeton University Press, 2005.
+% [heat_content_v3.pdf]
+
+\bibitem{ReedSimon}
+M.~Reed and B.~Simon,
+\emph{Methods of Modern Mathematical Physics I:
+Functional Analysis},
+Academic Press, 1980.
+% [heat_content_v3.pdf]
+
+\bibitem{Roth}
+J.-P.~Roth,
+\emph{Le spectre du laplacien sur un graphe},
+in \emph{Th\'eorie du potentiel},
+Lecture Notes in Math. 1096,
+Springer, 1984, 521--539.
+% [heat_content_v3.pdf]
+
+\bibitem{Schubr}
+S.~Schubr,
+\emph{Sharp all-times heat-content comparison and
+concentration on compact metric graphs},
+Luminary Research Archive, record LO-2026-0012,
+archive edition 2, October 20, 2026.
+% [heat_content_v3.pdf]
+% [schubr - Sharp all-times heat-content comparison and concentration on compact metric graphs.pdf]
+
+\bibitem{SteinWeiss}
+E.~M.~Stein and G.~Weiss,
+\emph{Introduction to Fourier Analysis on Euclidean Spaces},
+Princeton University Press, 1971.
+% [heat_content_v3.pdf]
+
+%\bibitem{Kennedy}
+% {J.~B.~Kennedy,
+%\emph{A family of diameter-based eigenvalue bounds
+%for quantum graphs},
+%in F.~Atay, P.~Kurasov, and D.~Mugnolo (eds.),
+%\emph{Discrete and Continuous Models in the Theory of Networks},
+%Operator Theory: Advances and Applications 281,
+%Birkh\"auser, 2020, 213--239.}
+%% [quantitative_faber_krahn_metric_graphs-v19.pdf]
+
+\end{thebibliography}
+
+\end{document}
